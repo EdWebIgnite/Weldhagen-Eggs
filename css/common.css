@@ -36,7 +36,7 @@ button, select { font: inherit; color: inherit; touch-action: manipulation; curs
 [hidden] { display: none !important; }
 
 /* ---------- app bar ---------- */
-.appbar { position: sticky; top: 0; z-index: 40; background: #fff; color: var(--ink); border-bottom: 3px solid var(--orange); }
+.appbar { position: sticky; top: 0; z-index: 40; background: #fff; color: var(--ink); border-bottom: 3px solid var(--orange); padding-top: env(safe-area-inset-top); }
 .appbar-in { display: flex; align-items: center; gap: 14px; padding: 6px 14px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
 .brand { color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 12px; margin-right: auto; line-height: 1.1; }
 .brand img { height: 46px; width: auto; display: block; }
