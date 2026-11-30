@@ -5,13 +5,32 @@
   const card = (h, inner, extra) => `<div class="hcard"><div class="hcard-h"><b>${L(h)}</b>${extra || ''}</div>${inner}</div>`;
   const others = h => H.filter(x => x !== h).join(',');
 
+  const { F, LF, CF } = DK;
+  const sig = (k, label) => `<div class="lf"><span class="lf-l">${label}</span><div class="sig" data-sig="${k}" data-label="${label}"></div></div>`;
+  const brk = (cat, name) => `<div class="brk"><b>${name}</b>
+      <span><output data-c="tot_${cat}_pal" data-fmt="dash"></output> pallets</span>
+      <span><output data-c="tot_${cat}_stk" data-fmt="dash"></output> stacks</span>
+      <span><output data-c="tot_${cat}_tray" data-fmt="dash"></output> trays</span>
+      <span><output data-c="tot_${cat}_egg" data-fmt="dash"></output> eggs</span>
+      <span class="eq">Sub-total <output data-c="tot_${cat}_sub" data-fmt="za"></output></span></div>`;
+
+  // Same order as the printed form, top to bottom
   const SECS = [
     { id: 'date', t: 'Date', html: tpl.dateBlock() },
+    { id: 'counter', t: 'Counter total', html: `<div class="hgrid">${H.map(h => card(h, LF('counter_' + h, 'int', `${L(h)} · Counter total`, 'Counter total'))).join('')}</div>` },
     { id: 'normal', t: '“Normal” eggs', html: `<div class="hgrid">${H.map(h => card(h, tpl.prod('n', h))).join('')}</div>` },
     { id: 'under', t: '“Farm undergrade” eggs', html: `<div class="hgrid">${H.map(h => card(h, tpl.prod('u', h))).join('')}</div>` },
-    { id: 'counter', t: 'Counter & time', html: `<div class="hgrid">${H.map(h => card(h, tpl.houseTop(h))).join('')}</div>` },
-    { id: 'totals', t: 'Totals', html: tpl.summary() },
-    { id: 'temps', t: 'Egg room & outside temp', html: tpl.temps() },
+    {
+      id: 'total', t: 'All eggs total & time completed',
+      html: `<div class="hgrid">${H.map(h => card(h, `<div class="grid2">
+          ${CF('all_' + h, 'All eggs total', 'za', 'big')}
+          ${LF('time_' + h, 'time', `${L(h)} · Time completed`, 'Time completed')}</div>`)).join('')}</div>
+        <div class="hcard mt"><div class="hcard-h"><b>Total</b></div>
+          <div class="grid2">${CF('tot_counter', 'Counter total')}${CF('tot_all', 'All eggs total', 'za', 'big')}</div>
+          ${brk('n', '“Normal” eggs')}${brk('u', '“Farm undergrade” eggs')}
+        </div>`
+    },
+    { id: 'temps', t: 'Signed supervisor & temperatures', html: `<div class="sigs">${sig('sig_sup', 'Signed supervisor')}</div><div class="mt">${tpl.temps()}</div>` },
     { id: 'readings', t: 'House readings', html: `<div class="hgrid">${H.map(h => card(h, tpl.readings(h))).join('')}</div>` },
     {
       id: 'treat', t: 'Vaccine / medication / pest control',
@@ -19,7 +38,19 @@
         <div class="hgrid">${H.map(h => card(h, tpl.treat(h),
           h === 'A1' ? `<button type="button" class="btn sm" data-copy-treat="A1>${others('A1')}">Copy to all houses</button>` : '')).join('')}</div>`
     },
-    { id: 'sign', t: 'Checks & sign-off', html: tpl.controls() + '<h3>Sign-off</h3>' + tpl.signoff() }
+    {
+      id: 'farm', t: 'Farm supervisor, remarks & egg trays',
+      html: `<div class="sigs">${sig('sig_farm', 'Signed farm supervisor')}</div>
+        <label class="lf mt"><span class="lf-l">Remarks</span>${F('remarks', 'area', 'Remarks')}</label>
+        <p class="hint">Paste vaccine stickers on the back of the printed form.</p>
+        <div class="lf thu-only mt"><span class="lf-l">Egg trays on hand (only on Thursdays)</span>${F('trays_on_hand', 'int', 'Egg trays on hand (Thursdays)')}</div>`
+    },
+    {
+      id: 'sign', t: 'Supervisor controls & production manager',
+      html: `${tpl.controls()}
+        <p class="hint">Temp and water readings to be taken at 09h00, including Sundays. After completion, this form, the "Delivery Note" and all other relevant documentation (e.g. other delivery notes) must be delivered to the office the next morning.</p>
+        <div class="sigs mt">${sig('sig_pm', 'Production manager')}</div>`
+    }
   ];
 
   document.getElementById('jump').innerHTML = SECS.map((s, i) =>
