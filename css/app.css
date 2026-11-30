@@ -6,26 +6,26 @@
 #progbar { height: 100%; width: 0; background: var(--yolk); transition: width .3s; }
 #jump { display: flex; gap: 6px; overflow-x: auto; padding: 8px 14px; max-width: 1100px; margin: 0 auto; scrollbar-width: none; }
 #jump::-webkit-scrollbar { display: none; }
-#jump a { flex: none; display: flex; align-items: center; gap: 6px; padding: 7px 12px 7px 7px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; white-space: nowrap; }
-#jump a .n, .sec h2 .n { width: 24px; height: 24px; border-radius: 50%; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none; }
+#jump a { flex: none; display: flex; align-items: center; gap: 6px; padding: 7px 12px 7px 7px; background: #fff; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+#jump a .n, .sec h2 .n { width: 24px; height: 24px; border-radius: 3px; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: none; }
 #jump a em { font-style: normal; font-size: 12px; color: var(--muted); }
-#jump a.on { border-color: var(--green); background: var(--green); color: #fff; }
-#jump a.on em { color: #cfe3d8; }
-#jump a.on .n { background: rgba(255,255,255,.2); }
+#jump a.on { border-color: var(--orange); background: var(--orange); color: #000; }
+#jump a.on em { color: #000; }
+#jump a.on .n { background: rgba(0,0,0,.15); }
 #jump a.done .n { background: var(--ok); color: #fff; }
-#jump a.some .n { background: var(--yolk); }
+#jump a.some .n { background: var(--orange-soft); color: var(--orange); }
 
 .sections .page { padding-bottom: 110px; display: flex; flex-direction: column; gap: 14px; }
 .sec { scroll-margin-top: 130px; }
-.sec h2 { display: flex; align-items: center; gap: 10px; font-size: 19px; margin: 0 0 14px; }
-.sec h2 .n { width: 30px; height: 30px; font-size: 14px; background: var(--green); color: #fff; }
+.sec h2 { display: flex; align-items: center; gap: 10px; font-size: 21px; margin: 0 0 14px; text-transform: uppercase; letter-spacing: .4px; }
+.sec h2 .n { width: 32px; height: 32px; font-size: 16px; background: var(--orange); color: #000; }
 .sec-count { margin-left: auto; font-style: normal; font-size: 13px; color: var(--muted); font-weight: 500; }
 
-.totbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: #fff; border-top: 1px solid var(--line); display: flex; justify-content: center; gap: 4px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 14px rgba(0,0,0,.06); }
+.totbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: var(--navy); color: #fff; border-top: 3px solid var(--orange); display: flex; justify-content: center; gap: 4px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 14px rgba(0,0,0,.06); }
 .totbar div { flex: 1; max-width: 220px; display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.totbar span { font-size: 12px; color: var(--muted); }
+.totbar span { font-size: 12px; color: #b8bec8; text-transform: uppercase; font-weight: 700; letter-spacing: .3px; }
 .totbar output { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 24px; }
-.totbar .main output { color: var(--green); font-size: 21px; }
+.totbar .main output { color: var(--orange); font-size: 22px; }
 body.np-open .totbar { display: none; }
 @media (max-width: 420px) { .totbar output { font-size: 15px; } .totbar .main output { font-size: 17px; } }
 @media (max-width: 680px) { .jumpbar { top: 0; } .sec { scroll-margin-top: 70px; } }
@@ -34,18 +34,18 @@ body.np-open .totbar { display: none; }
 .stepbar { position: sticky; top: var(--ab, 60px); z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
 .stepbar-in { max-width: 1100px; margin: 0 auto; padding: 10px 14px 0; }
 .stephead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.stephead h1 { font-size: 22px; margin: 0; }
+.stephead h1 { font-size: 24px; margin: 0; text-transform: uppercase; letter-spacing: .4px; }
 .stephead p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-.live { text-align: right; background: #fff; border-radius: 12px; padding: 6px 12px; border: 1.5px solid var(--line); }
-.live span { display: block; font-size: 12px; color: var(--muted); }
-.live output { font-size: 20px; font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums; }
+.live { text-align: right; background: var(--navy); color: #fff; padding: 6px 12px; border-left: 4px solid var(--orange); }
+.live span { display: block; font-size: 12px; color: #b8bec8; text-transform: uppercase; font-weight: 700; }
+.live output { font-size: 20px; font-weight: 700; color: var(--orange); font-variant-numeric: tabular-nums; }
 #dots { display: flex; gap: 4px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
 #dots::-webkit-scrollbar { display: none; }
 #dots button { flex: 1 0 auto; min-width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; background: none; border: 0; padding: 4px 2px; }
-#dots span { width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
-#dots em { font-style: normal; font-size: 11px; color: var(--muted); white-space: nowrap; }
-#dots button.past span { background: var(--green-2); border-color: var(--green-2); color: #fff; }
-#dots button.on span { background: var(--yolk); border-color: var(--yolk); color: var(--ink); }
+#dots span { width: 30px; height: 30px; border-radius: 3px; background: #fff; border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+#dots em { font-style: normal; font-size: 12px; color: var(--muted); white-space: nowrap; text-transform: uppercase; font-weight: 700; }
+#dots button.past span { background: var(--navy); border-color: var(--navy); color: #fff; }
+#dots button.on span { background: var(--orange); border-color: var(--orange); color: #000; }
 #dots button.on em { color: var(--ink); font-weight: 700; }
 
 .wizard .page { padding-bottom: 100px; }

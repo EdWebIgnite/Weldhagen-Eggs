@@ -1,5 +1,5 @@
 /* Version 1: paper form replica */
-body.exact { background: #e6e4dd; }
+body.exact { background: var(--bg); }
 .ex-tools { display: flex; gap: 10px; align-items: center; padding: 10px 14px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
 .ex-note { margin-right: auto; color: var(--muted); font-size: 14px; }
 .zoom { display: flex; align-items: center; gap: 6px; }
@@ -18,7 +18,7 @@ body.exact { background: #e6e4dd; }
 
 .sheet .f { border: 0; border-radius: 0; min-height: 0; height: 37px; width: 100%; font-size: 16px; font-family: Arial, Helvetica, sans-serif; padding: 2px 4px; background: transparent; text-align: center; }
 .sheet .f-text { text-align: left; padding-left: 6px; }
-.sheet .f:hover { background: #fffbea; }
+.sheet .f:hover { background: var(--orange-soft); }
 .sheet .f:focus { outline: 2px solid var(--yolk); outline-offset: -2px; border: 0; }
 .sheet .f.warn { background: var(--warn-soft); box-shadow: inset 0 0 0 2px var(--warn); }
 .sheet output { font-family: Arial, Helvetica, sans-serif; font-size: 16px; }
@@ -28,7 +28,7 @@ body.exact { background: #e6e4dd; }
 .datet th { padding: 2px 6px; }
 .datet td { height: 30px; }
 .daybtn { width: 100%; height: 30px; border: 0; background: transparent; font-family: Arial, sans-serif; font-size: 16px; text-align: right; padding-right: 8px; }
-.daybtn:hover { background: #fffbea; }
+.daybtn:hover { background: var(--orange-soft); }
 .date-native { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; left: 50%; top: 140px; }
 
 .main { margin-bottom: 0; }
@@ -41,7 +41,7 @@ body.exact { background: #e6e4dd; }
 .sigcell > span { position: absolute; left: 5px; top: 3px; z-index: 1; pointer-events: none; }
 .sig.inline { height: 100%; min-height: 36px; border: 0; border-radius: 0; background: transparent; justify-content: center; }
 .sig.inline .sig-ph { font-weight: 400; font-size: 12px; color: #9a968a; }
-.sig.inline:hover { background: #fffbea; }
+.sig.inline:hover { background: var(--orange-soft); }
 .sig.inline img { max-height: 44px; }
 .sigrow .sig.inline { height: 38px; padding-left: 120px; }
 .mm { position: relative; }
@@ -75,7 +75,7 @@ body.exact { background: #e6e4dd; }
 .controls b { display: block; margin-bottom: 3px; }
 .ctrl { font-family: Arial, Helvetica, sans-serif; font-size: 11.5px; margin: 0; line-height: 1.5; }
 .ctrl label { white-space: nowrap; cursor: pointer; margin-right: 4px; }
-.ctrl input { width: 15px; height: 15px; vertical-align: -3px; margin: 0 3px 0 0; accent-color: var(--green); }
+.ctrl input { width: 15px; height: 15px; vertical-align: -3px; margin: 0 3px 0 0; accent-color: var(--orange); }
 .pm { width: 176px; height: 68px; border: 1px solid #000; display: flex; flex-direction: column; justify-content: flex-end; font-family: Arial, sans-serif; font-size: 13px; }
 .pm .sig.inline { flex: 1; min-height: 0; }
 .pm span { text-align: center; padding-bottom: 6px; }

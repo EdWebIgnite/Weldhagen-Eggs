@@ -28,3 +28,7 @@ From the completed example sheet:
 - `js/core.js` state, saving, maths, numpad, signature pad, shared field builders
 - `js/exact.js`, `js/sections.js`, `js/wizard.js` page layouts
 - `css/common.css` shared styles, `css/exact.css` paper form, `css/app.css` sections and step versions
+
+## Branding
+
+Colours, font and logos come from weldhagen.co.za: orange `#ff8300`, navy `#212934`, grey `#f2f3f5`, Roboto Condensed (self-hosted in `assets/fonts`, SIL Open Font License). Colours are set once at the top of `css/common.css`.

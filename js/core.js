@@ -592,7 +592,7 @@
     host.innerHTML = `
       <div class="appbar-in">
         <a class="brand" href="index.html">
-          <svg viewBox="0 0 24 30" width="20" height="25" aria-hidden="true"><path fill="#f2b632" d="M12 1C6.5 1 1 10.5 1 18a11 11 0 0 0 22 0C23 10.5 17.5 1 12 1z"/></svg>
+          <img src="assets/weldhagen-logo.png" alt="Weldhagen Boerdery" width="71" height="46">
           <span>Doornkraal Site A<small>Daily Production Form</small></span>
         </a>
         <nav class="views" aria-label="Form version">
