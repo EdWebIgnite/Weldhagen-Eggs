@@ -531,6 +531,31 @@
     el.textContent = `Saved on this device ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
+  /* ---------- in-page confirm (browser pop-ups are blocked in some hosts) ---------- */
+  function ask(msg, okLabel) {
+    return new Promise(res => {
+      const m = document.createElement('div');
+      m.className = 'sig-modal ask-modal';
+      m.innerHTML = `<div class="sig-box ask-box" role="alertdialog" aria-modal="true">
+          <p></p>
+          <div class="sig-actions"><span class="grow"></span>
+            <button type="button" class="btn" data-a="no">Cancel</button>
+            <button type="button" class="btn primary" data-a="yes"></button></div></div>`;
+      m.querySelector('p').textContent = msg;
+      m.querySelector('[data-a=yes]').textContent = okLabel || 'OK';
+      const done = v => { m.remove(); document.removeEventListener('keydown', key); res(v); };
+      const key = e => { if (e.key === 'Escape') done(false); };
+      m.addEventListener('click', e => {
+        const a = e.target.closest('[data-a]');
+        if (e.target === m) done(false);
+        else if (a) done(a.dataset.a === 'yes');
+      });
+      document.addEventListener('keydown', key);
+      document.body.appendChild(m);
+      m.querySelector('[data-a=yes]').focus();
+    });
+  }
+
   /* ---------- actions ---------- */
   const EXAMPLE = {
     date: '2026-11-26',
@@ -558,15 +583,21 @@
   }
 
   const actions = {
-    example() {
-      if (Object.keys(state).filter(k => k !== '_saved').length && !confirm('Replace what is on the form with the example from the 26/11/2026 sheet?')) return;
+    async example() {
+      if (Object.keys(state).filter(k => k !== '_saved').length && !(await ask('Replace what is on the form with the example from the 26/11/2026 sheet?', 'Load example'))) return;
       replaceState(EXAMPLE);
       toast('Example loaded');
     },
-    clear() {
-      if (!confirm('Start a new blank form? This clears the current form on this device.')) return;
+    async clear() {
+      if (!(await ask('Start a new blank form? This clears the current form on this device.', 'Clear form'))) return;
       replaceState({});
       toast('Blank form ready');
+    },
+    async copy() {
+      const data = { form: 'Doornkraal Site A - Daily Production Form', exported: new Date().toISOString(), values: state, totals: compute() };
+      const text = JSON.stringify(data, null, 2);
+      try { await navigator.clipboard.writeText(text); toast('Form data copied'); }
+      catch (e) { toast('Copy was blocked on this device'); }
     },
     export() {
       const data = { form: 'Doornkraal Site A - Daily Production Form', exported: new Date().toISOString(), values: state, totals: compute() };
@@ -604,6 +635,7 @@
           <div class="menu-pop">
             <button type="button" data-act="print">Print / save as PDF</button>
             <button type="button" data-act="export">Download data (JSON)</button>
+            <button type="button" data-act="copy">Copy data</button>
             <button type="button" data-act="example">Load the example sheet</button>
             <button type="button" data-act="clear" class="danger">New blank form</button>
           </div>
@@ -776,7 +808,7 @@
   const DK = window.DK = {
     HOUSES, FORM_DAYS, CONTROLS, UNITS, L, tpl, F, LF, CF,
     get state() { return state; }, has, num,
-    set, bind, render, toast, appbar, copyTreat, compute,
+    set, bind, render, toast, appbar, ask, copyTreat, compute,
     onRender: fn => hooks.push(fn),
     Numpad, Sig, calc: {},
     init(current) {

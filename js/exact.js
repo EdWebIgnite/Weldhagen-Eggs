@@ -135,18 +135,19 @@
   const wrap = document.querySelector('.sheet-wrap');
   const zl = document.getElementById('zoomval');
   const ZKEY = 'dkrA_zoom';
-  let zoom = parseFloat(localStorage.getItem(ZKEY)) || 0;
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+  let zoom = parseFloat(store.get(ZKEY)) || 0;
   const fitZoom = () => Math.min(1, (wrap.clientWidth - 8) / sheet.offsetWidth * (parseFloat(sheet.style.zoom) || 1));
-  function applyZoom(z, store) {
+  function applyZoom(z, keep) {
     if (!z) z = window.innerWidth >= 700 ? fitZoom() : 1;
     z = Math.max(.4, Math.min(1.6, z));
     sheet.style.zoom = z;
     zl.textContent = Math.round(z * 100) + '%';
-    if (store) localStorage.setItem(ZKEY, z);
+    if (keep) store.set(ZKEY, z);
   }
   document.getElementById('zoomout').onclick = () => applyZoom((parseFloat(sheet.style.zoom) || 1) - .1, true);
   document.getElementById('zoomin').onclick = () => applyZoom((parseFloat(sheet.style.zoom) || 1) + .1, true);
-  document.getElementById('zoomfit').onclick = () => { localStorage.removeItem(ZKEY); sheet.style.zoom = 1; applyZoom(fitZoom(), false); };
+  document.getElementById('zoomfit').onclick = () => { store.del(ZKEY); sheet.style.zoom = 1; applyZoom(fitZoom(), false); };
   document.getElementById('printbtn').onclick = () => { DK.Numpad.close(); window.print(); };
 
   DK.init('exact');

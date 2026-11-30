@@ -29,13 +29,14 @@
   document.getElementById('dots').innerHTML = STEPS.map((st, i) =>
     `<button type="button" data-go="${i}" aria-label="${st.t}"><span>${i + 1}</span><em>${st.t.replace(/^DKR-/, '')}</em></button>`).join('');
 
-  let cur = Math.min(parseInt(sessionStorage.getItem(SKEY), 10) || 0, STEPS.length - 1);
+  let saved = 0; try { saved = parseInt(sessionStorage.getItem(SKEY), 10) || 0; } catch (e) {}
+  let cur = Math.min(saved, STEPS.length - 1);
   const back = document.getElementById('back'), next = document.getElementById('next');
 
   function go(i, focusFirst) {
     DK.Numpad.close();
     cur = Math.max(0, Math.min(STEPS.length - 1, i));
-    sessionStorage.setItem(SKEY, cur);
+    try { sessionStorage.setItem(SKEY, cur); } catch (e) {}
     document.querySelectorAll('.step').forEach(s => { s.hidden = +s.dataset.step !== cur; });
     document.querySelectorAll('#dots button').forEach((b, j) => {
       b.classList.toggle('on', j === cur);
