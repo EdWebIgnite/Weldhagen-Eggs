@@ -9,8 +9,10 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
 | `exact.html` | Cell-for-cell copy of the paper form. Prints on A4 landscape. |
 | `sections.html` | Same fields grouped into scrollable sections, with a jump bar and running totals. |
 | `wizard.html` | Step by step: date and temps, one screen per house, totals check, sign-off. |
+| `easy.html` | Easy: one plain question per screen, pictures, big keypad and +/- buttons, English or Afrikaans. |
+| `checklist.html` | Easy checklist: big tiles (date, each house, temps, sign-off) that turn green when done, any order. |
 
-All three read and write the same draft (saved in the browser's localStorage), so you can switch between them mid-form.
+All five read and write the same draft (saved in the browser's localStorage), so you can switch between them mid-form.
 
 ## Maths
 
@@ -27,6 +29,8 @@ From the completed example sheet:
 
 - `js/core.js` state, saving, maths, numpad, signature pad, shared field builders
 - `js/exact.js`, `js/sections.js`, `js/wizard.js` page layouts
+- `js/easy-core.js` easy versions: English/Afrikaans text, pictures, questions, on-screen keypad
+- `js/easy.js`, `js/checklist.js` the two easy layouts, `css/easy.css` their styles
 - `css/common.css` shared styles, `css/exact.css` paper form, `css/app.css` sections and step versions
 
 ## Branding

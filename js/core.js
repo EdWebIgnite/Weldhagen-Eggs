@@ -580,6 +580,7 @@
     state = Object.assign({}, obj);
     save();
     resyncAll();
+    window.dispatchEvent(new Event('dk-replaced'));
   }
 
   const actions = {
@@ -619,20 +620,21 @@
     const host = document.getElementById('appbar');
     if (!host) return;
     const v = (id, href, label) => `<a href="${href}" class="${id === current ? 'on' : ''}">${label}</a>`;
-    host.className = 'appbar';
+    const LINKS = [['easy', 'easy.html', 'Easy'], ['check', 'checklist.html', 'Checklist'], ['exact', 'exact.html', 'Paper form'], ['sections', 'sections.html', 'Sections'], ['wizard', 'wizard.html', 'Step by step']];
+    const simple = current === 'easy' || current === 'check';
+    host.className = 'appbar' + (simple ? ' simple' : '');
     host.innerHTML = `
       <div class="appbar-in">
         <a class="brand" href="index.html">
           <img src="assets/weldhagen-logo.png" alt="Weldhagen Boerdery" width="71" height="46">
           <span>Doornkraal Site A<small>Daily Production Form</small></span>
         </a>
-        <nav class="views" aria-label="Form version">
-          ${v('exact', 'exact.html', 'Paper form')}${v('sections', 'sections.html', 'Sections')}${v('wizard', 'wizard.html', 'Step by step')}
-        </nav>
+        ${simple ? '<div class="lang-slot"></div>' : `<nav class="views" aria-label="Form version">${LINKS.map(x => v(...x)).join('')}</nav>`}
         <span class="saved"></span>
         <details class="menu">
           <summary aria-label="More actions"><span></span><span></span><span></span></summary>
           <div class="menu-pop">
+            ${simple ? `<div class="menu-links">${LINKS.filter(x => x[0] !== current).map(x => `<a href="${x[1]}">${x[2]}</a>`).join('')}</div>` : ''}
             <button type="button" data-act="print">Print / save as PDF</button>
             <button type="button" data-act="export">Download data (JSON)</button>
             <button type="button" data-act="copy">Copy data</button>
