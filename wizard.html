@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <title>Step by step · Doornkraal Site A Daily Production</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="wizard">
+  <header id="appbar"></header>
+  <div class="stepbar">
+    <div class="stepbar-in">
+      <div class="stephead">
+        <div><h1 id="stitle"></h1><p id="ssub"></p></div>
+        <div class="live"><span>All eggs</span><output data-c="tot_all" data-fmt="za"></output></div>
+      </div>
+      <nav id="dots" aria-label="Steps"></nav>
+    </div>
+  </div>
+
+  <main class="page" id="steps"></main>
+
+  <div class="wnav">
+    <div class="wnav-in">
+      <button type="button" class="btn" id="back">Back</button>
+      <button type="button" class="btn primary" id="next">Next</button>
+    </div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/wizard.js"></script>
+</body>
+</html>

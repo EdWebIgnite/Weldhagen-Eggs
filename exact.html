@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <title>Paper form · Doornkraal Site A Daily Production</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/exact.css">
+</head>
+<body class="exact">
+  <header id="appbar"></header>
+
+  <div class="ex-tools">
+    <span class="ex-note">Grey cells work themselves out. Tap a white cell to fill it in.</span>
+    <div class="zoom">
+      <button type="button" class="btn sm" id="zoomout" aria-label="Zoom out">&minus;</button>
+      <span id="zoomval">100%</span>
+      <button type="button" class="btn sm" id="zoomin" aria-label="Zoom in">+</button>
+      <button type="button" class="btn sm" id="zoomfit">Fit</button>
+    </div>
+    <button type="button" class="btn sm primary" id="printbtn">Print</button>
+  </div>
+
+  <div class="sheet-wrap">
+    <div class="sheet" id="sheet"></div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/exact.js"></script>
+</body>
+</html>

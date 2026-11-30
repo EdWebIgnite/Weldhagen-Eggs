@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <title>Sections · Doornkraal Site A Daily Production</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body class="sections">
+  <header id="appbar"></header>
+  <div class="jumpbar">
+    <div class="prog"><div id="progbar"></div></div>
+    <nav id="jump" aria-label="Sections"></nav>
+  </div>
+
+  <main class="page" id="secs"></main>
+
+  <div class="totbar" aria-live="polite">
+    <div><span>Normal</span><output data-c="tot_n_sub" data-fmt="za"></output></div>
+    <div><span>Undergrade</span><output data-c="tot_u_sub" data-fmt="za"></output></div>
+    <div class="main"><span>All eggs</span><output data-c="tot_all" data-fmt="za"></output></div>
+    <div><span>vs counter</span><output data-c="tot_diff" data-fmt="diff"></output></div>
+  </div>
+
+  <script src="js/core.js"></script>
+  <script src="js/sections.js"></script>
+</body>
+</html>
