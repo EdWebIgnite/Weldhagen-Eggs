@@ -2,6 +2,27 @@
 
 Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, or serve the folder with any static server.
 
+## Open and edit in VS Code
+
+1. Unzip the folder (or clone the repository) somewhere on your computer.
+2. In VS Code choose **File > Open Folder...** and pick the `weldhagen-daily-production-form` folder.
+3. VS Code will offer to install the recommended extension **Live Server** (by Ritwick Dey). Click **Install**.
+4. Click **Go Live** in the blue bar at the bottom right. The form opens in your browser at `http://127.0.0.1:5500`.
+5. Edit any `.css` or `.js` file and press **Ctrl+S**. The browser refreshes by itself.
+
+Without Live Server you can also just double-click `index.html`; you then have to press F5 after each change.
+
+### Where to find things
+
+| What | File |
+| --- | --- |
+| Colours, fonts, header, number pad, orange glass buttons | `css/common.css` (buttons at the very bottom) |
+| Daily form, Easy and Checklist screens | `css/easy.css` (OK key colours at the very bottom) |
+| Paper form layout | `css/exact.css` |
+| Sections and Step by step layouts | `css/app.css` |
+| Questions and wording (easy versions) | `js/easy-core.js` |
+| Maths, saving, numpad, signatures | `js/core.js` |
+
 ## Versions
 
 | File | What it is |
