@@ -15,6 +15,13 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, o
    `http://127.0.0.1:5500`. On a phone or tablet on the same Wi-Fi, open `http://<your PC's IP>:5500`
    (find the IP with `ipconfig` on Windows). Windows may ask to allow access through the firewall.
 
+### Mark mode (point at things for Claude)
+
+On a local preview a small **MARK** tab shows on the left edge of every page (`js/devmark.js`).
+Tap it (or press **Alt+Shift+M**), then tap any element. A reference with the page, element, selector and the
+CSS rules that style it is copied; paste it into the Claude chat and say what to change. Hold **Shift** while
+tapping to mark several in a row, **Esc** to stop. It never shows on a hosted site.
+
 ### Where to find things
 
 | What | File |
