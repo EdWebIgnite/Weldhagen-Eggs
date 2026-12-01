@@ -620,8 +620,8 @@
     const host = document.getElementById('appbar');
     if (!host) return;
     const v = (id, href, label) => `<a href="${href}" class="${id === current ? 'on' : ''}">${label}</a>`;
-    const LINKS = [['easy', 'easy.html', 'Easy'], ['check', 'checklist.html', 'Checklist'], ['exact', 'exact.html', 'Paper form'], ['sections', 'sections.html', 'Sections'], ['wizard', 'wizard.html', 'Step by step']];
-    const simple = current === 'easy' || current === 'check';
+    const LINKS = [['guided', 'form.html', 'Daily form'], ['easy', 'easy.html', 'Easy'], ['check', 'checklist.html', 'Checklist'], ['exact', 'exact.html', 'Paper form'], ['sections', 'sections.html', 'Sections'], ['wizard', 'wizard.html', 'Step by step']];
+    const simple = current === 'easy' || current === 'check' || current === 'guided';
     host.className = 'appbar' + (simple ? ' simple' : '');
     host.innerHTML = `
       <div class="appbar-in">

@@ -213,3 +213,35 @@ body.ck-in-task .ck-wrap { display: grid; grid-template-columns: minmax(0,1fr) 3
   .ck-bar h1 { order: 3; flex-basis: 100%; }
   .ck-bar .tp.big { margin-left: auto; }
 }
+
+/* ---------- Daily form (checklist home + steps) ---------- */
+.gd-startwrap { margin-bottom: 8px; }
+.gd-start { width: 100%; min-height: 92px; font-size: 28px; }
+.gd-hint { margin: 10px 0 16px; color: var(--muted); font-size: 18px; }
+.tile .gd-num { position: absolute; top: 14px; right: 16px; width: 40px; height: 40px; border-radius: 6px; background: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; }
+.tile.done .gd-num { background: var(--ok); color: #fff; }
+.tile.some .gd-num { background: var(--orange); color: #000; }
+.gd-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.gd-title { flex: 1; min-width: 0; }
+.gd-title small { display: block; font-size: 16px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
+.gd-title h1 { margin: 2px 0 0; font-size: 30px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.gd-dots { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px; scrollbar-width: none; }
+.gd-dots::-webkit-scrollbar { display: none; }
+.gd-dots button { flex: 1 0 52px; height: 52px; border: 3px solid var(--line); background: #fff; font: inherit; font-size: 20px; font-weight: 700; border-radius: 6px; }
+.gd-dots button.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.gd-dots button.on { background: var(--orange); border-color: var(--orange); color: #000; }
+body.gd-in-step .ck-wrap { padding-bottom: 130px; }
+.gd-nav .ez-nav-in { grid-template-columns: 1fr 2fr; }
+.gd-nav .big-btn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 52px; }
+@media (max-width: 600px) {
+  .gd-start { min-height: 72px; font-size: 22px; }
+  .gd-hint { font-size: 16px; }
+  .gd-top { flex-wrap: wrap; gap: 10px; }
+  .gd-title { order: 3; flex-basis: 100%; }
+  .gd-title h1 { font-size: 22px; }
+  .gd-top .tp.big { margin-left: auto; }
+  .gd-dots button { flex-basis: 44px; height: 44px; font-size: 17px; }
+  .tile .gd-num { width: 32px; height: 32px; font-size: 16px; top: 10px; right: 10px; }
+  .gd-nav .big-btn { line-height: 40px; font-size: 18px; }
+  body.gd-in-step .ck-wrap { padding-bottom: 110px; }
+}

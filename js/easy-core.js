@@ -4,8 +4,9 @@
   'use strict';
   const { HOUSES: H, L } = DK;
   const LKEY = 'dkrA_lang';
+  const LANG_ON = false; // Afrikaans is parked for now; flip to true to bring the switch back
   let lang = 'en';
-  try { lang = localStorage.getItem(LKEY) || 'en'; } catch (e) { /* storage blocked */ }
+  if (LANG_ON) { try { lang = localStorage.getItem(LKEY) || 'en'; } catch (e) { /* storage blocked */ } }
 
   /* ---------- words ---------- */
   const S = {
@@ -563,6 +564,7 @@
     if (EZ.onLang) EZ.onLang();
   }
   function langSwitch() {
+    if (!LANG_ON) return;
     const slot = document.querySelector('.lang-slot');
     if (!slot) return;
     slot.innerHTML = `<div class="lang-sw" role="group" aria-label="Language">
@@ -571,7 +573,7 @@
   }
 
   const EZ = window.EZ = {
-    t, esc, icon, QS, visible, isDone, renderQ, needsPad, KP, refresh, langSwitch, gateVal,
+    t, esc, icon, QS, visible, isDone, renderQ, needsPad, KP, refresh, langSwitch, gateVal, langOn: LANG_ON,
     get lang() { return lang; }, setLang,
     init(view) {
       DK.init(view);

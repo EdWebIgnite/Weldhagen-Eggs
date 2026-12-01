@@ -6,6 +6,7 @@
   const LANGQ = { id: 'lang', type: 'lang' };
   let langChosen = false;
   try { langChosen = !!localStorage.getItem('dkrA_lang'); } catch (e) { /* storage blocked */ }
+  if (!EZ.langOn) langChosen = true;
 
   const list = () => [...(langChosen ? [] : [LANGQ]), ...QS.filter(visible)];
   let curId = null;
