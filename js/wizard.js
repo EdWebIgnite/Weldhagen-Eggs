@@ -12,7 +12,7 @@
       <h3>Counter &amp; time</h3>${tpl.houseTop(h)}
       <h3>Readings (09h00)</h3>${tpl.readings(h)}
       <h3 class="row">Vaccine / medication / pest control
-        ${i > 0 ? `<button type="button" class="btn sm" data-copy-treat="${H[i - 1]}>${h}">Same as ${L(H[i - 1])}</button>` : ''}</h3>
+        ${i > 0 ? `<button type="button" class="btn sm" data-copy-treat="${H[i - 1]}>${h}">${DKIcon('copy')}Same as ${L(H[i - 1])}</button>` : ''}</h3>
       <p class="hint mon-hint">Monday: fly count due today.</p>
       ${tpl.treat(h)}`
   });
@@ -33,7 +33,7 @@
   let cur = Math.min(saved, STEPS.length - 1);
   const back = document.getElementById('back'), next = document.getElementById('next');
 
-  function go(i, focusFirst) {
+  function go(i) {
     DK.Numpad.close();
     cur = Math.max(0, Math.min(STEPS.length - 1, i));
     try { sessionStorage.setItem(SKEY, cur); } catch (e) {}
@@ -45,14 +45,10 @@
     document.getElementById('stitle').textContent = STEPS[cur].t;
     document.getElementById('ssub').textContent = `Step ${cur + 1} of ${STEPS.length} · ${STEPS[cur].s}`;
     back.disabled = cur === 0;
-    next.textContent = cur === STEPS.length - 1 ? 'Print form' : 'Next';
+    next.innerHTML = cur === STEPS.length - 1 ? `${DKIcon('printer')}Print form` : `Next${DKIcon('chevron-right')}`;
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     const on = document.querySelector('#dots button.on');
     on && on.scrollIntoView({ inline: 'center', block: 'nearest' });
-    if (focusFirst) {
-      const first = DK.Numpad.visible()[0];
-      first && setTimeout(() => DK.Numpad.open(first), 120);
-    }
   }
 
   back.onclick = () => go(cur - 1);
@@ -61,8 +57,6 @@
     const b = e.target.closest('[data-go]');
     if (b) go(+b.dataset.go);
   });
-  // Next on the numpad's last field moves on to the next step
-  DK.onNumpadEnd = () => { if (cur < STEPS.length - 1) go(cur + 1, true); };
 
   DK.init('wizard');
   go(cur);

@@ -1,7 +1,7 @@
 /* Easy version 2: big tiles, do the jobs in any order, green tick when done */
 (function () {
   'use strict';
-  const { t, esc, icon, QS, visible, isDone, renderQ, KP } = EZ;
+  const { t, esc, icon, QS, visible, isDone, renderQ } = EZ;
   const { HOUSES: H, L } = DK;
   const VKEY = 'dkrA_check_view';
 
@@ -23,9 +23,6 @@
   }
 
   const app = document.getElementById('app');
-  const padHost = document.getElementById('ckpad');
-  padHost.innerHTML = KP.html();
-  KP.attach(padHost.firstElementChild);
   let view = 'home';
   try { view = sessionStorage.getItem(VKEY) || 'home'; } catch (e) { /* storage blocked */ }
 
@@ -36,6 +33,7 @@
         const off = tl.thu && !isThu();
         return `<button type="button" class="tile${tl.house ? ' house' : ''}${off ? ' off' : ''}" data-tile="${tl.id}" ${off ? 'disabled' : ''}>
           ${icon(tl.icon)}<b>${esc(tl.title())}</b><span class="tp" data-tp="${tl.id}"></span>
+          <span class="gd-meter" aria-hidden="true"><i></i></span>
           ${tl.house ? `<span class="tile-eggs"><output data-ez="sub:all_${tl.id}"></output></span>` : ''}</button>`;
       }).join('')}</div></div>`;
   }
@@ -53,25 +51,23 @@
     if (nxt && nxt.thu && !isThu()) nxt = TILES[i + 2];
     return `<div class="ck-task">
       <div class="ck-bar">
-        <button type="button" class="btn ck-home-btn" data-home>&#8249; ${esc(t('home'))}</button>
+        <button type="button" class="btn ck-home-btn" data-home>${DKIcon('house')}${esc(t('home'))}</button>
         <h1>${icon(tile.icon, 'sm')}${esc(tile.title())}</h1>
         <span class="tp big" data-tp="${id}"></span>
       </div>
       <div class="ck-qs" data-scope>${html}</div>
       <div class="ck-foot">
         <button type="button" class="big-btn ghost" data-home>${esc(t('back2'))}</button>
-        ${nxt ? `<button type="button" class="big-btn" data-tile="${nxt.id}">${esc(t('next'))}: ${esc(nxt.title())} &#8250;</button>` : ''}
+        ${nxt ? `<button type="button" class="big-btn" data-tile="${nxt.id}">${esc(t('next'))}: ${esc(nxt.title())}${DKIcon('chevron-right')}</button>` : ''}
       </div></div>`;
   }
 
   function draw(keepScroll) {
     const y = window.scrollY;
-    KP.select(null);
     try { sessionStorage.setItem(VKEY, view); } catch (e) { /* storage blocked */ }
     const task = view !== 'home';
     document.body.classList.toggle('ck-in-task', task);
     app.innerHTML = task ? taskHTML(view) : homeHTML();
-    padHost.hidden = !task || !app.querySelector('.disp');
     EZ.bind(app);
     window.scrollTo(0, keepScroll ? y : 0);
   }
@@ -81,9 +77,14 @@
       const tile = TILES.find(x => x.id === el.dataset.tp);
       const p = progress(tile);
       const done = p.total > 0 && p.done === p.total;
-      el.textContent = p.total === 0 ? '' : done ? '✓ ' + t('allDone') : t('ofDone', { a: p.done, b: p.total });
+      el.innerHTML = p.total === 0 ? '' : done ? DKIcon('check') + esc(t('allDone')) : esc(t('ofDone', { a: p.done, b: p.total }));
       if (tile.thu && !isThu()) el.textContent = t('thuOnly');
       const btn = el.closest('.tile');
+      if (btn) {
+        const m = btn.querySelector('.gd-meter');
+        m.hidden = !p.total;
+        m.firstElementChild.style.width = p.total ? `${p.done / p.total * 100}%` : 0;
+      }
       if (btn) { btn.classList.toggle('done', done); btn.classList.toggle('some', p.done > 0 && !done); }
       el.classList.toggle('done', done);
     });
@@ -102,9 +103,8 @@
   EZ.onRefresh = updateProgress;
   EZ.onGate = () => draw(true);
   EZ.onToday = () => {};
-  EZ.onOk = () => {};
   EZ.onNewForm = () => { view = 'home'; draw(); };
-  EZ.onLang = () => { EZ.langSwitch(); draw(true); padHost.innerHTML = KP.html(); KP.attach(padHost.firstElementChild); };
+  EZ.onLang = () => { EZ.langSwitch(); draw(true); };
   window.addEventListener('dk-replaced', () => draw(true));
 
   EZ.init('check');

@@ -27,7 +27,7 @@ tapping to mark several in a row, **Esc** to stop. It never shows on a hosted si
 | What | File |
 | --- | --- |
 | Colours, fonts, header, number pad, orange glass buttons | `css/common.css` (buttons at the very bottom) |
-| Daily form, Easy and Checklist screens | `css/easy.css` (OK key colours at the very bottom) |
+| Daily form, Easy and Checklist screens | `css/easy.css` |
 | Paper form layout | `css/exact.css` |
 | Sections and Step by step layouts | `css/app.css` |
 | Questions and wording (easy versions) | `js/easy-core.js` |
@@ -60,7 +60,7 @@ From the completed example sheet:
 
 - `js/core.js` state, saving, maths, numpad, signature pad, shared field builders
 - `js/exact.js`, `js/sections.js`, `js/wizard.js` page layouts
-- `js/easy-core.js` easy versions: English/Afrikaans text, pictures, questions, on-screen keypad
+- `js/easy-core.js` easy versions: English/Afrikaans text, pictures and questions (the number pop-up is in `js/core.js`)
 - `js/easy.js`, `js/checklist.js` the two easy layouts, `css/easy.css` their styles
 - `css/common.css` shared styles, `css/exact.css` paper form, `css/app.css` sections and step versions
 

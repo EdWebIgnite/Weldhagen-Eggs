@@ -1,12 +1,14 @@
 /* Version 1: paper form replica */
 body.exact { background: var(--bg); }
-.ex-tools { display: flex; gap: 10px; align-items: center; padding: 10px 14px; max-width: 1400px; margin: 0 auto; flex-wrap: wrap; }
-.ex-note { margin-right: auto; color: var(--muted); font-size: 14px; }
-.zoom { display: flex; align-items: center; gap: 6px; }
-#zoomval { min-width: 46px; text-align: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ex-tools { display: flex; gap: 12px; align-items: center; padding: 16px 20px; max-width: 1340px; margin: 0 auto; flex-wrap: wrap; }
+.ex-note { margin-right: auto; color: var(--muted); font-size: 17px; }
+.zoom { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 14px; background: #fff; box-shadow: var(--shadow); }
+.zoom .btn { border-color: transparent; box-shadow: none; }
+.zoom .btn:hover { background: var(--bg); border-color: transparent; }
+#zoomval { min-width: 52px; text-align: center; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.sheet-wrap { overflow: auto; -webkit-overflow-scrolling: touch; padding: 0 10px 30px; }
-.sheet { width: 1300px; margin: 0 auto; background: #fff; padding: 16px 22px 22px; box-shadow: 0 2px 14px rgba(0,0,0,.14); color: #000; font-family: "DejaVu Sans", Verdana, Geneva, Tahoma, sans-serif; }
+.sheet-wrap { overflow: auto; -webkit-overflow-scrolling: touch; padding: 4px 10px 60px; }
+.sheet { width: 1300px; margin: 0 auto; background: #fff; padding: 16px 22px 22px; box-shadow: 0 2px 6px rgba(29,36,45,.08), 0 18px 44px rgba(29,36,45,.16); color: #000; font-family: "DejaVu Sans", Verdana, Geneva, Tahoma, sans-serif; }
 .sheet h1 { font-family: Arial, Helvetica, sans-serif; font-weight: 400; font-size: 23px; text-align: center; margin: 0 0 2px; }
 
 .t { border-collapse: collapse; width: 100%; table-layout: fixed; }

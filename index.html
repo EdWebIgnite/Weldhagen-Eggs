@@ -3,81 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ff8300">
+  <meta name="theme-color" content="#212934">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <title>Doornkraal Site A · Daily Production Form</title>
   <link rel="stylesheet" href="css/common.css">
   <style>
-    .hero { background: var(--navy); color: #fff; border-bottom: 4px solid var(--orange); }
-    .hero-in { max-width: 1000px; margin: 0 auto; padding: 30px 16px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .hero img { height: 96px; width: auto; }
-    .hero h1 { margin: 0 0 6px; font-size: 32px; text-transform: uppercase; letter-spacing: .5px; }
-    .hero h1 span { color: var(--orange); }
-    .hero p { margin: 0; color: #c9ced6; max-width: 560px; font-size: 17px; }
-    .pick { max-width: 1000px; margin: 0 auto; padding: 22px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .pick a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); background: #fff; padding: 22px; border-top: 4px solid var(--orange); box-shadow: 0 1px 3px rgba(0,0,0,.08); transition: transform .15s, box-shadow .15s; }
-    .pick a:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
-    .pick b { font-size: 22px; text-transform: uppercase; letter-spacing: .4px; }
-    .pick span { color: var(--muted); font-size: 16px; flex: 1; }
-    .pick i { font-style: normal; font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--orange); }
-    .pick em { font-style: normal; align-self: flex-start; background: var(--orange); color: #fff; font-weight: 700; text-transform: uppercase; padding: 9px 16px; letter-spacing: .3px; }
-    .pick a:hover em { background: #000; }
-    .pick a.easy { border-top-color: var(--navy); }
-    .pick a.easy i { color: var(--navy); }
-    .foot { max-width: 1000px; margin: 0 auto; padding: 0 16px 30px; color: var(--muted); font-size: 15px; }
-    @media (max-width: 600px) { .hero img { height: 70px; } .hero h1 { font-size: 26px; } }
+    .pick { max-width: 1120px; margin: 0 auto; padding: 28px 20px 20px; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 18px; }
+    .pick a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); background: #fff; padding: 26px; border-radius: 20px; border: 1px solid rgba(29,36,45,.07); box-shadow: var(--shadow); transition: transform .2s var(--ease), box-shadow .2s; animation: rise .4s var(--ease) backwards; }
+    .pick a:nth-child(2) { animation-delay: .04s; } .pick a:nth-child(3) { animation-delay: .08s; } .pick a:nth-child(4) { animation-delay: .12s; } .pick a:nth-child(5) { animation-delay: .16s; } .pick a:nth-child(6) { animation-delay: .2s; }
+    .pick a:active { transform: scale(.985); }
+    @media (hover: hover) { .pick a:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); } }
+    .pick-ico { width: 60px; height: 60px; flex: none; border-radius: 16px; background: var(--navy); color: var(--orange); display: flex; align-items: center; justify-content: center; font-size: 25px; margin-bottom: 8px; }
+    .pick b { font-size: 26px; line-height: 1.15; }
+    .pick span { color: var(--muted); font-size: 17px; line-height: 1.45; flex: 1; margin-bottom: 10px; }
+    .pick i { font-style: normal; font-size: 14px; font-weight: 700; color: var(--orange-ink); }
+    .pick em { font-style: normal; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-transform: uppercase; padding: 11px 20px; letter-spacing: .3px; }
+    .pick a { grid-column: span 2; }
+    .pick a:nth-child(2), .pick a:nth-child(3) { grid-column: span 3; }
+    .pick a.feature { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0,1fr) auto; grid-template-areas: "ico i go" "ico b go" "ico s go"; gap: 4px 26px; align-items: center; padding: 34px; background: var(--panel); color: #fff; border-color: transparent; box-shadow: var(--shadow-up); }
+    .feature .pick-ico { grid-area: ico; width: 88px; height: 88px; border-radius: 24px; font-size: 36px; margin: 0; background: rgba(255,255,255,.1); }
+    .pick .feature i { grid-area: i; color: #ffc78a; font-size: 16px; }
+    .pick .feature b { grid-area: b; font-size: 36px; }
+    .pick .feature span { grid-area: s; color: #d5d9e0; font-size: 18px; margin: 4px 0 0; max-width: 56ch; }
+    .pick .feature em { grid-area: go; align-self: center; }
+    @media (max-width: 699px) {
+      .pick { padding: 16px 12px; gap: 14px; }
+      .pick a, .pick a:nth-child(n) { grid-column: 1 / -1; padding: 20px; }
+      .pick a.feature { grid-template-columns: auto minmax(0,1fr); grid-template-areas: "ico i" "ico b" "s s" "go go"; gap: 4px 16px; padding: 22px; }
+      .feature .pick-ico { width: 64px; height: 64px; border-radius: 18px; font-size: 27px; }
+      .pick .feature b { font-size: 29px; }
+      .pick .feature span { margin: 12px 0; }
+      .pick .feature em { justify-self: start; }
+    }
+    .foot { max-width: 1120px; margin: 0 auto; padding: 8px 20px 40px; color: var(--muted); font-size: 16px; }
   </style>
 </head>
 <body>
   <header id="appbar"></header>
-  <div class="hero">
-    <div class="hero-in">
-      <img src="assets/weldhagen-logo-on-dark.png" alt="Weldhagen Boerdery" width="162" height="96">
-      <div>
-        <h1>Daily Production <span>Form</span></h1>
-        <p>Doornkraal Poultry Farm Site A. Pick how you want to fill it in. All versions share the same form, so you can switch any time without losing anything.</p>
-      </div>
-    </div>
-  </div>
   <div class="pick">
-    <a href="form.html" class="easy">
+    <a href="form.html" class="feature">
+      <div class="pick-ico"><span data-icon="list-checks"></span></div>
       <i>Recommended · Tablet · phone</i>
       <b>Daily form</b>
       <span>Start from a checklist home screen. Go step by step with Back and Next, or tap any step to jump straight to it.</span>
-      <em>Open</em>
+      <em>Open<span data-icon="arrow-right"></span></em>
     </a>
-    <a href="easy.html" class="easy">
+    <a href="easy.html">
+      <div class="pick-ico"><span data-icon="smile"></span></div>
       <i>Easiest · Tablet · phone</i>
       <b>Easy</b>
       <span>One simple question at a time with pictures and a big number pad.</span>
-      <em>Open</em>
+      <em>Open<span data-icon="arrow-right"></span></em>
     </a>
-    <a href="checklist.html" class="easy">
+    <a href="checklist.html">
+      <div class="pick-ico"><span data-icon="clipboard-list"></span></div>
       <i>Easy · Tablet · phone</i>
       <b>Checklist</b>
       <span>Big tiles for the date, each house, temperatures and sign-off. Do them in any order; each tile turns green when done.</span>
-      <em>Open</em>
+      <em>Open<span data-icon="arrow-right"></span></em>
     </a>
     <a href="exact.html">
+      <div class="pick-ico"><span data-icon="file-spreadsheet"></span></div>
       <i>PC · tablet</i>
       <b>Paper form</b>
       <span>Looks exactly like the printed sheet. Best on a PC or a tablet held sideways, and for printing.</span>
-      <em>Open</em>
+      <em>Open<span data-icon="arrow-right"></span></em>
     </a>
     <a href="sections.html">
+      <div class="pick-ico"><span data-icon="rows-3"></span></div>
       <i>Tablet · phone · PC</i>
       <b>Sections</b>
       <span>One page broken into sections you scroll through, with a bar to jump between them and running totals at the bottom.</span>
-      <em>Open</em>
+      <em>Open<span data-icon="arrow-right"></span></em>
     </a>
     <a href="wizard.html">
+      <div class="pick-ico"><span data-icon="footprints"></span></div>
       <i>Phone · tablet</i>
       <b>Step by step</b>
       <span>One screen at a time: date and temps, then each house, then totals and sign-off. Easiest on a phone.</span>
-      <em>Open</em>
+      <em>Open<span data-icon="arrow-right"></span></em>
     </a>
   </div>
   <p class="foot">The form saves on this device as you go. Totals, sub-totals and the totals row work themselves out. Number fields open a number pad.</p>
+  <script src="js/icons.js"></script>
   <script src="js/core.js"></script>
   <script>DK.init('home');</script>
   <script src="js/devmark.js"></script>

@@ -2,7 +2,7 @@
    Home shows every step as a tile. Tap any tile to jump in, or press Start and use Back / Next. */
 (function () {
   'use strict';
-  const { t, esc, icon, QS, visible, isDone, renderQ, KP } = EZ;
+  const { t, esc, icon, QS, visible, isDone, renderQ } = EZ;
   const { HOUSES: H, L } = DK;
   const VKEY = 'dkrA_guided_view';
 
@@ -21,33 +21,34 @@
   const finished = st => { const p = progress(st); return p.total === 0 ? false : p.done === p.total; };
 
   const app = document.getElementById('app');
-  const padHost = document.getElementById('ckpad');
   const nav = document.getElementById('gdnav');
-  padHost.innerHTML = KP.html();
-  KP.attach(padHost.firstElementChild);
   let view = 'home';
   try { view = sessionStorage.getItem(VKEY) || 'home'; } catch (e) { /* storage blocked */ }
   if (view !== 'home' && !STEPS.some(s => s.id === view)) view = 'home';
 
   /* ---------- home ---------- */
-  function startButton() {
+  // bottom bar on the home screen: what is next, and a button to go there
+  function startBar() {
     const anyDone = STEPS.some(s => progress(s).done > 0);
     const next = STEPS.find(s => s.id !== 'totals' && !finished(s));
-    if (!next) return `<button type="button" class="big-btn gd-start" data-print>All done · Print form</button>`;
-    const n = STEPS.indexOf(next) + 1;
-    return `<button type="button" class="big-btn gd-start" data-step-go="${next.id}">
-      ${anyDone ? `Continue: step ${n}, ${esc(next.title)}` : 'Start'} &#8250;</button>`;
+    if (!next) return `<div class="gd-next"><small>All steps done</small><b>Ready to print</b></div>
+      <button type="button" class="big-btn gd-start" data-print>${DKIcon('printer')}Print form</button>`;
+    return `<div class="gd-next"><small>${anyDone ? 'Next' : 'First'}: step ${STEPS.indexOf(next) + 1}</small><b>${esc(next.title)}</b></div>
+      <button type="button" class="big-btn gd-start" data-step-go="${next.id}">${anyDone ? 'Continue' : 'Start'}${DKIcon('arrow-right')}</button>`;
   }
   function homeHTML() {
     return `<div class="ck-home">
-      <div class="ck-total"><span>${esc(t('totalToday'))}</span><output data-ez="sub:tot_all"></output></div>
-      <div class="gd-startwrap">${startButton()}</div>
-      <p class="gd-hint">Or tap any step below to go straight to it.</p>
-      <div class="tiles">${STEPS.map((s, i) => `
-        <button type="button" class="tile${s.house ? ' house' : ''}" data-step-go="${s.id}">
+      <div class="ck-total gd-hero">
+        <div><span>${esc(t('totalToday'))}</span><output data-ez="sub:tot_all"></output><span class="gd-date"></span></div>
+        <div class="gd-ring"><b></b><span>done</span></div>
+      </div>
+      <p class="gd-hint"></p>
+      <div class="tiles gd-tiles">${STEPS.map((s, i) => `
+        <button type="button" class="tile ${s.house ? 'house' : 'wide'}" data-step-go="${s.id}" style="animation-delay:${i * 35}ms">
           <span class="gd-num">${i + 1}</span>
           ${icon(s.icon)}<b>${esc(s.title)}</b><span class="tp" data-tp="${s.id}"></span>
-          ${s.house ? `<span class="tile-eggs"><output data-ez="sub:all_${s.id}"></output></span>` : ''}
+          <span class="gd-meter" aria-hidden="true"><i data-meter="${s.id}"></i></span>
+          ${s.house ? `<span class="tile-eggs"><output data-ez="sub:all_${s.id}"></output> eggs</span>` : ''}
         </button>`).join('')}</div></div>`;
   }
 
@@ -67,7 +68,7 @@
     });
     return `<div class="ck-task">
       <div class="gd-top">
-        <button type="button" class="btn ck-home-btn" data-home>&#8249; Home</button>
+        <button type="button" class="btn ck-home-btn" data-home>${DKIcon('house')}Home</button>
         <div class="gd-title"><small>Step ${i + 1} of ${STEPS.length}</small><h1>${icon(st.icon, 'sm')}${esc(st.title)}</h1></div>
         <span class="tp big" data-tp="${st.id}"></span>
       </div>
@@ -81,25 +82,23 @@
     const i = STEPS.indexOf(st);
     const prev = STEPS[i - 1], next = STEPS[i + 1];
     return `<div class="ez-nav-in">
-      ${prev ? `<button type="button" class="big-btn ghost" data-step-go="${prev.id}">&#8249; Back</button>`
-             : `<button type="button" class="big-btn ghost" data-home>&#8249; Home</button>`}
-      ${next ? `<button type="button" class="big-btn" data-step-go="${next.id}">Next: ${esc(next.title)} &#8250;</button>`
-             : `<button type="button" class="big-btn" data-home>Finish &#8250;</button>`}
+      ${prev ? `<button type="button" class="big-btn ghost" data-step-go="${prev.id}">${DKIcon('chevron-left')}<span>Back</span></button>`
+             : `<button type="button" class="big-btn ghost" data-home>${DKIcon('house')}<span>Home</span></button>`}
+      ${next ? `<button type="button" class="big-btn" data-step-go="${next.id}"><span>Next: ${esc(next.title)}</span>${DKIcon('chevron-right')}</button>`
+             : `<button type="button" class="big-btn" data-home><span>Finish</span>${DKIcon('check')}</button>`}
     </div>`;
   }
 
   /* ---------- drawing ---------- */
   function draw(keepScroll) {
     const y = window.scrollY;
-    KP.select(null);
     try { sessionStorage.setItem(VKEY, view); } catch (e) { /* storage blocked */ }
     const st = STEPS.find(s => s.id === view);
     document.body.classList.toggle('ck-in-task', !!st);
     document.body.classList.toggle('gd-in-step', !!st);
     app.innerHTML = st ? stepHTML(st) : homeHTML();
-    nav.innerHTML = st ? navHTML(st) : '';
-    nav.hidden = !st;
-    padHost.hidden = !st || !app.querySelector('.disp');
+    nav.innerHTML = st ? navHTML(st) : `<div class="ez-nav-in gd-startwrap">${startBar()}</div>`;
+    nav.hidden = false;
     EZ.bind(app);
     window.scrollTo(0, keepScroll ? y : 0);
     if (st) { const on = app.querySelector('.gd-dots .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); }
@@ -110,21 +109,44 @@
       const st = STEPS.find(s => s.id === el.dataset.tp);
       const p = progress(st);
       const done = p.total > 0 && p.done === p.total;
-      el.textContent = p.total === 0 ? '' : done ? '✓ Done' : `${p.done} of ${p.total} done`;
+      el.innerHTML = p.total === 0 ? '' : done ? `${DKIcon('check')}Done` : `${p.done} of ${p.total} done`;
       el.classList.toggle('done', done);
       const tile = el.closest('.tile');
+      if (tile && p.total === 0) el.textContent = 'Look over the numbers';
       if (tile) { tile.classList.toggle('done', done); tile.classList.toggle('some', p.done > 0 && !done); }
     });
-    document.querySelectorAll('[data-dot]').forEach(b => b.classList.toggle('done', finished(STEPS.find(s => s.id === b.dataset.dot))));
+    document.querySelectorAll('[data-meter]').forEach(el => {
+      const p = progress(STEPS.find(s => s.id === el.dataset.meter));
+      el.style.width = p.total ? `${Math.round(p.done / p.total * 100)}%` : '0';
+      el.parentElement.hidden = !p.total;
+    });
+    document.querySelectorAll('[data-dot]').forEach(b => {
+      const i = STEPS.findIndex(s => s.id === b.dataset.dot), done = finished(STEPS[i]);
+      b.classList.toggle('done', done);
+      b.innerHTML = done ? DKIcon('check') : String(i + 1);
+    });
     const sw = document.querySelector('.gd-startwrap');
-    if (sw) sw.innerHTML = startButton();
+    if (sw) sw.innerHTML = startBar();
+    const ring = document.querySelector('.gd-ring');
+    if (ring) {
+      const ps = STEPS.map(progress), sum = k => ps.reduce((n, p) => n + p[k], 0);
+      const pct = Math.floor(sum('done') / sum('total') * 100);
+      ring.style.setProperty('--p', pct);
+      ring.querySelector('b').textContent = pct + '%';
+      const allDone = pct === 100, hint = document.querySelector('.gd-hint');
+      ring.classList.toggle('all', allDone);
+      hint.classList.toggle('finish', allDone);
+      hint.textContent = allDone ? t('doneHelp') : 'Tap any step to open it.';
+      const c = DK.calc;
+      document.querySelector('.gd-date').textContent = c.date_fmt ? `${c.weekday} ${c.date_fmt}` : 'No date chosen yet';
+    }
   }
 
   function go(id) { view = id; draw(); }
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-step-go]');
-    if (g) { KP.leave(); go(g.dataset.stepGo); return; }
-    if (e.target.closest('[data-home]')) { KP.leave(); go('home'); return; }
+    if (g) { go(g.dataset.stepGo); return; }
+    if (e.target.closest('[data-home]')) { go('home'); return; }
     const to = e.target.closest('[data-goto]');
     if (to) {
       const q = QS.find(x => x.id === to.dataset.goto);
@@ -136,7 +158,6 @@
   EZ.onRefresh = updateProgress;
   EZ.onGate = () => draw(true);
   EZ.onToday = () => {};
-  EZ.onOk = () => {};
   EZ.onNewForm = () => go('home');
   window.addEventListener('dk-replaced', () => draw(true));
 

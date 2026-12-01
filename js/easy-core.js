@@ -109,40 +109,21 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const za = n => Number(n).toLocaleString('en-ZA');
 
-  /* ---------- pictures ---------- */
-  const O = '#ff8300', N = '#212934', P = '#fff1e0';
-  const egg = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${r * .78}" ry="${r}" fill="${P}" stroke="${O}" stroke-width="2"/>`;
-  const trayRow = (y) => `<rect x="8" y="${y}" width="48" height="7" rx="1.5" fill="${O}"/>${[14, 24, 34, 44].map(x => `<circle cx="${x + 2}" cy="${y - 1}" r="3.4" fill="${P}" stroke="${O}" stroke-width="1.5"/>`).join('')}`;
-  const ICON = {
-    egg: `${egg(32, 34, 20)}`,
-    eggs: `${egg(20, 38, 13)}${egg(42, 38, 13)}${egg(31, 22, 13)}`,
-    tray: `${trayRow(40)}`,
-    stack: `${trayRow(52)}${trayRow(41)}${trayRow(30)}${trayRow(19)}`,
-    pallet: `<rect x="5" y="52" width="54" height="5" fill="${N}"/><rect x="9" y="57" width="6" height="4" fill="${N}"/><rect x="29" y="57" width="6" height="4" fill="${N}"/><rect x="49" y="57" width="6" height="4" fill="${N}"/>${[8, 22, 36].map(x => `<rect x="${x}" y="14" width="12" height="38" rx="1.5" fill="${O}"/><path d="M${x} 24h12M${x} 33h12M${x} 42h12" stroke="${P}" stroke-width="2"/>`).join('')}`,
-    counter: `<rect x="6" y="16" width="52" height="32" rx="5" fill="${N}"/><text x="32" y="39" font-family="Arial" font-size="16" font-weight="700" fill="${O}" text-anchor="middle">0123</text>`,
-    clock: `<circle cx="32" cy="32" r="24" fill="${P}" stroke="${N}" stroke-width="4"/><path d="M32 18v15l10 7" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
-    hen: `<path d="M18 46c-6-10 0-24 14-24 2-6 8-9 12-6l6-2-3 5c3 3 3 8 1 11 4 6 2 15-6 19-8 3-19 3-24-3z" fill="${O}"/><circle cx="44" cy="20" r="2" fill="${N}"/><path d="M42 13c1-4 5-5 7-3-3 0-4 2-4 4z" fill="#d32f2f"/><path d="M26 52v6M36 52v6" stroke="${N}" stroke-width="3"/>`,
-    scale: `<rect x="8" y="40" width="48" height="14" rx="3" fill="${N}"/><path d="M14 40c0-10 8-16 18-16s18 6 18 16" fill="${P}" stroke="${O}" stroke-width="3"/>${egg(32, 22, 10)}`,
-    thermo: `<rect x="26" y="6" width="12" height="38" rx="6" fill="${P}" stroke="${N}" stroke-width="3"/><circle cx="32" cy="48" r="10" fill="${O}" stroke="${N}" stroke-width="3"/><rect x="29.5" y="18" width="5" height="28" fill="${O}"/>`,
-    drop: `<path d="M32 6C24 20 14 30 14 40a18 18 0 0 0 36 0C50 30 40 20 32 6z" fill="#2b8ad8"/><path d="M24 40a8 8 0 0 0 8 8" stroke="#fff" stroke-width="3" fill="none"/>`,
-    bag: `<path d="M16 14h32l4 42H12z" fill="${P}" stroke="${N}" stroke-width="3"/><path d="M16 14l4-6h24l4 6" fill="${O}"/><text x="32" y="44" font-family="Arial" font-size="12" font-weight="700" fill="${N}" text-anchor="middle">FEED</text>`,
-    doc: `<path d="M14 6h26l10 10v42H14z" fill="#fff" stroke="${N}" stroke-width="3"/><path d="M20 26h24M20 34h24M20 42h16" stroke="${O}" stroke-width="3"/>`,
-    syringe: `<path d="M44 8l12 12M50 14L24 40l-8-8L42 6z" stroke="${N}" stroke-width="3" fill="${P}"/><path d="M20 36L8 48l8 8 12-12" fill="${O}"/>`,
-    cal: `<rect x="8" y="12" width="48" height="44" rx="4" fill="#fff" stroke="${N}" stroke-width="3"/><rect x="8" y="12" width="48" height="12" fill="${O}"/><path d="M20 6v12M44 6v12" stroke="${N}" stroke-width="4" stroke-linecap="round"/>`,
-    house: `<path d="M6 30L32 10l26 20" fill="none" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M12 28v28h40V28" fill="${P}" stroke="${N}" stroke-width="3"/><rect x="27" y="40" width="10" height="16" fill="${N}"/>`,
-    note: `<rect x="10" y="8" width="44" height="48" rx="3" fill="#fff" stroke="${N}" stroke-width="3"/><path d="M18 22h28M18 32h28M18 42h18" stroke="${O}" stroke-width="3"/>`,
-    pen: `<path d="M12 52l4-14L44 10l10 10-28 28z" fill="${O}" stroke="${N}" stroke-width="3"/><path d="M8 58h48" stroke="${N}" stroke-width="3"/>`,
-    check: `<circle cx="32" cy="32" r="26" fill="${O}"/><path d="M19 33l9 9 18-19" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
-    lang: `<circle cx="32" cy="32" r="24" fill="${P}" stroke="${N}" stroke-width="3"/><path d="M8 32h48M32 8c-9 10-9 38 0 48M32 8c9 10 9 38 0 48" stroke="${N}" stroke-width="2.5" fill="none"/>`
+  /* ---------- pictures (the icons themselves are in icons.js) ---------- */
+  const PICS = {
+    egg: 'egg', eggs: 'egg', tray: 'grid-3x3', stack: 'layers', pallet: 'boxes', counter: 'calculator', clock: 'clock',
+    hen: 'bird', scale: 'weight', thermo: 'thermometer', drop: 'droplet', bag: 'wheat', syringe: 'syringe', doc: 'file-text',
+    cal: 'calendar-days', house: 'warehouse', note: 'notebook-pen', pen: 'signature', check: 'circle-check', lang: 'globe'
   };
-  const icon = (k, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 64 64" aria-hidden="true">${ICON[k] || ''}</svg>`;
+  const icon = (k, cls) => DKIcon(PICS[k], `ico ${cls || ''}`);
 
   /* ---------- state helpers ---------- */
   const st = () => DK.state;
   const has = k => DK.has(k);
   function gateVal(g, clears) {
-    if (st()[g]) return st()[g];
-    return clears.some(has) ? 'yes' : '';
+    // filled-in values win over a saved "no": they may have been added in another version
+    if (clears.some(has)) return 'yes';
+    return st()[g] || '';
   }
   const weekday = () => DK.calc.weekday || null; // English day name from core
   const isThu = () => !weekday() || weekday() === 'Thursday';
@@ -225,9 +206,9 @@
     <div class="count">${rows.map(([f, ic, lab, sub]) => {
       const k = `${q.cat}_${f}_${q.h}`;
       return `<div class="crow">${icon(ic, 'sm')}<div class="clab"><b>${esc(t(lab))}</b><small>${esc(t(sub))}</small></div>
-        <button type="button" class="sb" data-step="-1" data-k="${k}" aria-label="−">−</button>
-        ${disp(k, 'int', `${L(q.h)} · ${t(lab)}`)}
-        <button type="button" class="sb" data-step="1" data-k="${k}" aria-label="+">+</button></div>`;
+        <button type="button" class="sb" data-step="-1" data-k="${k}" aria-label="Less">${DKIcon('minus')}</button>
+        ${disp(k, 'int', `${L(q.h)} · ${t(q.cat === 'n' ? 'normal' : 'under')} · ${t(lab)}`)}
+        <button type="button" class="sb" data-step="1" data-k="${k}" aria-label="More">${DKIcon('plus')}</button></div>`;
     }).join('')}</div>
     <p class="ez-warn" data-warn="${q.keys.join(' ')}" hidden></p>`;
   }
@@ -246,17 +227,17 @@
       case 'count': return countRows(q);
       case 'gate':
         return `<div class="choice">
-            <button type="button" class="big-btn yes" data-gate="${q.gate}" data-val="yes">${esc(t('yes'))}</button>
-            <button type="button" class="big-btn no" data-gate="${q.gate}" data-val="no">${esc(t('no'))}</button>
+            <button type="button" class="big-btn yes" data-gate="${q.gate}" data-val="yes">${DKIcon('check')}${esc(t('yes'))}</button>
+            <button type="button" class="big-btn no" data-gate="${q.gate}" data-val="no">${DKIcon('x')}${esc(t('no'))}</button>
           </div>${q.fly ? `<p class="hint mon-hint">${esc(t('flyHint'))}</p>` : ''}`;
       case 'num':
         return `<div class="flds ${q.fields.length > 1 ? 'two' : ''}">${q.fields.map(([k, kind, lab, opt]) =>
           `<div class="fld"><span class="fld-l">${esc(t(lab))}${opt ? ` <i>(${esc(t('optional'))})</i>` : ''}</span>
-            ${q.stepper ? `<div class="stepline"><button type="button" class="sb" data-step="-1" data-k="${k}">−</button>${disp(k, kind, `${q.h ? L(q.h) + ' · ' : ''}${t(lab)}`)}<button type="button" class="sb" data-step="1" data-k="${k}">+</button></div>`
-              : disp(k, kind, `${q.h ? L(q.h) + ' · ' : ''}${t(lab)}`, 'wide')}</div>`).join('')}</div>
+            ${q.stepper ? `<div class="stepline"><button type="button" class="sb" data-step="-1" data-k="${k}" aria-label="Less">${DKIcon('minus')}</button>${disp(k, kind, `${q.h ? L(q.h) + ' · ' : ''}${q.fields.length > 1 ? t(q.title) + ' · ' + t(lab) : t(q.title)}`)}<button type="button" class="sb" data-step="1" data-k="${k}" aria-label="More">${DKIcon('plus')}</button></div>`
+              : disp(k, kind, `${q.h ? L(q.h) + ' · ' : ''}${q.fields.length > 1 ? t(q.title) + ' · ' + t(lab) : t(q.title)}`, 'wide')}</div>`).join('')}</div>
           <p class="ez-warn" data-warn="${q.fields.map(f => f[0]).join(' ')}" hidden></p>`;
       case 'time':
-        return `<div class="flds"><div class="fld">${disp(q.key, 'time', `${L(q.h)} · ${t('time')}`, 'wide')}</div></div>
+        return `<div class="flds"><div class="fld">${disp(q.key, 'time', `${L(q.h)} · ${t(q.title)}`, 'wide')}</div></div>
           <button type="button" class="big-btn now" data-now="${q.key}">${icon('clock', 'sm')}${esc(t('now'))}</button>
           <p class="ez-warn" data-warn="${q.key}" hidden></p>`;
       case 'text': {
@@ -265,12 +246,12 @@
           <div class="chips">${chips}</div>`;
       }
       case 'qty':
-        return `<div class="flds"><div class="fld">${disp(q.key, 'dec', `${L(q.h)} · ${t('qtyQ')}`, 'wide')}</div></div>
+        return `<div class="flds"><div class="fld">${disp(q.key, 'dec', `${L(q.h)} · ${t('secMed')} · ${t('qtyQ')}`, 'wide')}</div></div>
           <div class="chips units">${DK.UNITS.map(u => `<button type="button" class="chip" data-unit="${q.unit}" data-val="${u}">${esc(t('units')[u] || u)}</button>`).join('')}</div>`;
       case 'lotexp':
         return `<div class="flds two">
             <div class="fld"><span class="fld-l">${esc(t('lotQ'))}</span><input class="ez-text" type="text" data-f="lot_${q.h}" autocomplete="off" aria-label="${esc(t('lotQ'))}"></div>
-            <div class="fld"><span class="fld-l">${esc(t('expQ'))}</span>${disp('exp_' + q.h, 'dmy', `${L(q.h)} · ${t('expQ')}`, 'wide')}</div>
+            <div class="fld"><span class="fld-l">${esc(t('expQ'))}</span>${disp('exp_' + q.h, 'dmy', `${L(q.h)} · ${t('secMed')} · ${t('expQ')}`, 'wide')}</div>
           </div><p class="ez-warn" data-warn="exp_${q.h}" hidden></p>`;
       case 'area':
         return `<textarea class="ez-text area" data-f="${q.key}" rows="4" aria-label="${esc(t(q.title))}"></textarea>`;
@@ -284,8 +265,8 @@
       case 'done':
         return `<div class="done-total"><span>${esc(t('totalToday'))}</span><output data-ez="sub:tot_all"></output></div>
           <div class="choice">
-            <button type="button" class="big-btn" data-print>${esc(t('print'))}</button>
-            <button type="button" class="big-btn ghost" data-newform>${esc(t('newForm'))}</button>
+            <button type="button" class="big-btn" data-print>${DKIcon('printer')}${esc(t('print'))}</button>
+            <button type="button" class="big-btn ghost" data-newform>${DKIcon('file-plus')}${esc(t('newForm'))}</button>
           </div>`;
     }
     return '';
@@ -295,123 +276,24 @@
     const seen = new Set(['Feed limestone']);
     H.forEach(h => { const v = st()['vac_' + h]; if (v) seen.add(v); });
     let html = [...seen].map(v => `<button type="button" class="chip" data-chip="${q.key}" data-val="${esc(v)}">${esc(v)}</button>`).join('');
-    if (q.prev) html = `<button type="button" class="chip same" data-copy-treat="${q.prev}>${q.h}">${esc(t('sameAs', { h: L(q.prev) }))}</button>` + html;
+    if (q.prev) html = `<button type="button" class="chip same" data-copy-treat="${q.prev}>${q.h}">${DKIcon('copy')}${esc(t('sameAs', { h: L(q.prev) }))}</button>` + html;
     return html;
   }
 
-  const needsPad = q => ['count', 'num', 'time', 'qty', 'lotexp'].includes(q.type);
   function renderQ(q) {
     return `<section class="q q-${q.type}" data-q="${q.id}">${head(q)}<div class="q-body">${body(q)}</div></section>`;
   }
 
-  /* ---------- keypad ---------- */
-  const MAX = { int: 7, dec: 6, meter: 10, time: 4, dmy: 6 };
   const pad2 = n => String(n).padStart(2, '0');
-  function toRaw(kind, v) {
-    v = v == null ? '' : String(v);
-    if (kind === 'time') return v.replace(/\D/g, '').slice(0, 4);
-    if (kind === 'dmy') { const d = v.replace(/\D/g, ''); return d.length === 8 ? d.slice(0, 4) + d.slice(6) : d.slice(0, 6); }
-    return v;
-  }
-  function fromRaw(kind, b) {
-    if (!b) return '';
-    if (kind === 'time') return b.length <= 2 ? b : b.slice(0, 2) + 'H' + b.slice(2);
-    if (kind === 'dmy') return b.length <= 2 ? b : b.length <= 4 ? b.slice(0, 2) + '/' + b.slice(2) : b.slice(0, 2) + '/' + b.slice(2, 4) + '/20' + b.slice(4);
-    return b;
-  }
-  function tidy(kind, v) {
-    if (!v) return v;
-    if (kind === 'time') {
-      const d = String(v).replace(/\D/g, '');
-      const n = d.length <= 2 ? pad2(d) + '00' : d.length === 3 ? '0' + d : d;
-      return n.slice(0, 2) + 'H' + n.slice(2);
-    }
-    if (kind === 'dec' && String(v).endsWith('.')) return String(v).slice(0, -1);
-    return v;
-  }
-
-  const KP = {
-    el: null, cur: null, fresh: true,
-    html() {
-      return `<div class="kp" aria-label="Keypad">
-        <div class="kp-head"><span class="kp-label">${esc(t('tapBox'))}</span><button type="button" class="kp-clear" data-kp="clear">${esc(t('clear'))}</button><button type="button" class="kp-x" data-kp="close" aria-label="Close">&times;</button></div>
-        <div class="kp-keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-kp="${n}">${n}</button>`).join('')}
-          <button type="button" class="kp-dot" data-kp=".">.</button><button type="button" data-kp="0">0</button>
-          <button type="button" class="kp-back" data-kp="back" aria-label="Backspace"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M22 5H8.5L2 12l6.5 7H22zM9.4 17 4.7 12l4.7-5H20v10zm2.6-2.4 2.6-2.6 2.6 2.6 1.4-1.4-2.6-2.6 2.6-2.6-1.4-1.4-2.6 2.6L12 6.6l-1.4 1.4 2.6 2.6-2.6 2.6z"/></svg></button>
-        </div>
-        <button type="button" class="kp-ok" data-kp="ok">${esc(t('ok'))} &#8250;</button>
-      </div>`;
-    },
-    attach(el) {
-      this.el = el;
-      el.addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
-      el.addEventListener('click', e => { const b = e.target.closest('[data-kp]'); if (b) this.press(b.dataset.kp); });
-    },
-    select(d) {
-      if (this.cur && this.cur !== d) this.leave();
-      document.querySelectorAll('.disp.on').forEach(x => x.classList.remove('on'));
-      this.cur = d; this.fresh = true;
-      if (!d) { document.body.classList.remove('kp-open'); return; }
-      d.classList.add('on');
-      document.body.classList.add('kp-open');
-      if (this.el) {
-        this.el.querySelector('.kp-label').textContent = d.dataset.label;
-        this.el.querySelector('.kp-dot').style.visibility = d.dataset.kind === 'dec' ? 'visible' : 'hidden';
-      }
-      if (window.matchMedia('(max-width: 899px)').matches) setTimeout(() => {
-        // keep the box just above the sliding keypad
-        const sheet = this.el ? this.el.offsetHeight : 0;
-        const r = d.getBoundingClientRect(), target = window.innerHeight - sheet - 16;
-        if (r.bottom > target || r.top < 70) window.scrollBy({ top: r.bottom - target, behavior: 'smooth' });
-      }, 220);
-      if (EZ.onSelect) EZ.onSelect(d);
-    },
-    leave() {
-      if (!this.cur) return;
-      const k = this.cur.dataset.k, kind = this.cur.dataset.kind, v = st()[k];
-      const nv = tidy(kind, v);
-      if (nv !== v) DK.set(k, nv);
-    },
-    press(key) {
-      if (key === 'ok') return this.ok();
-      if (key === 'close') { this.leave(); return this.select(null); }
-      const d = this.cur;
-      if (!d) return;
-      const k = d.dataset.k, kind = d.dataset.kind;
-      let b = toRaw(kind, st()[k]);
-      if (key === 'clear') b = '';
-      else if (key === 'back') b = b.slice(0, -1);
-      else {
-        if (this.fresh) b = '';
-        if (key === '.') { if (kind !== 'dec' || b.includes('.')) return; if (!b) b = '0'; }
-        else if (kind === 'dec' && b.includes('.') && b.split('.')[1].length >= 2) return;
-        if ((b + key).replace('.', '').length > MAX[kind]) return;
-        b += key;
-        if (kind === 'int' || (kind === 'dec' && !b.startsWith('0.'))) b = b.replace(/^0+(?=\d)/, '');
-      }
-      this.fresh = false;
-      DK.set(k, fromRaw(kind, b));
-    },
-    ok() {
-      this.leave();
-      const scope = (this.cur && this.cur.closest('[data-scope]')) || document;
-      const all = [...scope.querySelectorAll('.disp')].filter(x => x.offsetParent !== null);
-      const i = all.indexOf(this.cur);
-      if (this.cur && all[i + 1]) this.select(all[i + 1]);
-      else { this.select(null); if (EZ.onOk) EZ.onOk(); }
-    }
-  };
 
   /* ---------- wiring (one listener for the whole page) ---------- */
   document.addEventListener('click', e => {
     const d = e.target.closest('.disp');
-    if (d) { KP.select(d); return; }
+    if (d) { DK.Numpad.open(d); return; }
     const s = e.target.closest('[data-step]');
     if (s) {
       const k = s.dataset.k, v = Math.max(0, DK.num(k) + Number(s.dataset.step));
       DK.set(k, String(v));
-      const dd = document.querySelector(`.disp[data-k="${k}"]`);
-      if (dd && KP.cur !== dd) KP.select(dd);
       return;
     }
     const g = e.target.closest('[data-gate]');
@@ -450,24 +332,6 @@
     const ov = e.target.closest('.date-over');
     if (ov) { try { ov.showPicker(); } catch (err) { /* opens natively */ } }
   });
-  document.addEventListener('pointerdown', e => {
-    if (!KP.cur || !window.matchMedia('(max-width: 899px)').matches) return;
-    if (e.target.closest('.kp, .disp, [data-step]')) return;
-    KP.leave(); KP.select(null);
-  });
-  document.addEventListener('keydown', e => {
-    if (!KP.cur || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target.matches('input[type=text], textarea')) return;
-    let k = null;
-    if (/^[0-9]$/.test(e.key)) k = e.key;
-    else if (e.key === '.' || e.key === ',') k = '.';
-    else if (e.key === 'Backspace') k = 'back';
-    else if (e.key === 'Delete') k = 'clear';
-    else if (e.key === 'Enter' || e.key === 'Tab') k = 'ok';
-    else if (e.key === 'Escape') { KP.select(null); return; }
-    if (k) { e.preventDefault(); KP.press(k); }
-  });
-
   /* ---------- refresh everything shown from the form data ---------- */
   function warnText(keys) {
     for (const k of keys) {
@@ -503,7 +367,7 @@
       const v = s[d.dataset.k];
       const span = d.firstElementChild;
       const empty = v === undefined || v === '';
-      span.textContent = empty ? (PH[d.dataset.kind] || '') : v;
+      span.textContent = empty ? (PH[d.dataset.kind] || 'Tap') : v;
       d.classList.toggle('empty', empty);
     });
     document.querySelectorAll('[data-ez]').forEach(o => {
@@ -573,7 +437,7 @@
   }
 
   const EZ = window.EZ = {
-    t, esc, icon, QS, visible, isDone, renderQ, needsPad, KP, refresh, langSwitch, gateVal, langOn: LANG_ON,
+    t, esc, icon, QS, visible, isDone, renderQ, refresh, langSwitch, gateVal, langOn: LANG_ON,
     get lang() { return lang; }, setLang,
     init(view) {
       DK.init(view);

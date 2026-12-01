@@ -36,7 +36,7 @@
       id: 'treat', t: 'Vaccine / medication / pest control',
       html: `<p class="hint mon-hint">Monday: fly count due today.</p>
         <div class="hgrid">${H.map(h => card(h, tpl.treat(h),
-          h === 'A1' ? `<button type="button" class="btn sm" data-copy-treat="A1>${others('A1')}">Copy to all houses</button>` : '')).join('')}</div>`
+          h === 'A1' ? `<button type="button" class="btn sm" data-copy-treat="A1>${others('A1')}">${DKIcon('copy')}Copy to all houses</button>` : '')).join('')}</div>`
     },
     {
       id: 'farm', t: 'Farm supervisor, remarks & egg trays',

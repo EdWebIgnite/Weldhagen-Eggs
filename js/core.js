@@ -187,12 +187,11 @@
         el.readOnly = true;
         el.setAttribute('inputmode', 'none');
         el.setAttribute('autocomplete', 'off');
-        el.addEventListener('focus', () => Numpad.open(el));
         el.addEventListener('click', () => Numpad.open(el));
+        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); Numpad.open(el); } });
       } else {
         el.addEventListener('input', () => set(key, el.value, el));
         el.addEventListener('change', () => set(key, el.value, el));
-        el.addEventListener('focus', () => Numpad.close());
       }
     });
     root.querySelectorAll('[data-sig]').forEach(el => {
@@ -200,7 +199,7 @@
       el._dkBound = true;
       el.setAttribute('role', 'button');
       el.tabIndex = 0;
-      const open = () => { Numpad.close(); Sig.open(el.dataset.sig, el.dataset.label || 'Signature'); };
+      const open = () => { Sig.open(el.dataset.sig, el.dataset.label || 'Signature'); };
       el.addEventListener('click', open);
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
@@ -222,111 +221,128 @@
       el.classList.toggle('signed', has(k));
       el.innerHTML = has(k)
         ? `<img src="${state[k]}" alt="Signature">${at ? `<small>${pad(at.getDate())}/${pad(at.getMonth() + 1)} ${pad(at.getHours())}:${pad(at.getMinutes())}</small>` : ''}`
-        : `<span class="sig-ph">Tap to sign</span>`;
+        : `<span class="sig-ph">${DKIcon('pen-line')}Tap to sign</span>`;
     });
   }
 
   /* ---------- numpad ---------- */
+  // What the pop-up shows for each field: icon, short help, unit
+  const FIELD_INFO = {
+    pal: ['boxes', 'Full pallets only. 1 pallet = 60 stacks.', 'pallets'],
+    stk: ['layers', 'Full stacks only. 1 stack = 6 trays.', 'stacks'],
+    tray: ['grid-3x3', 'Full trays only. 1 tray = 30 eggs.', 'trays'],
+    egg: ['egg', 'Loose eggs only. Less than 30.', 'eggs'],
+    counter: ['calculator', 'Read the number on the egg counter.', 'eggs'],
+    time: ['clock', 'Hours, then minutes. Or tap Now.', ''],
+    mort: ['bird', 'Type 0 if no hens died.', 'hens'],
+    eggwt: ['weight', 'Leave empty if the eggs were not weighed.', 'g'],
+    tmin: ['thermometer', 'Read the house thermometer at 09h00.', '°C'],
+    tmax: ['thermometer', 'Read the house thermometer at 09h00.', '°C'],
+    water: ['droplet', 'Read the meter at 09h00. Type all the numbers.', ''],
+    feed: ['wheat', 'Feed left at the end of the day.', ''],
+    recv: ['wheat', 'Feed received today.', ''],
+    doc1: ['file-text', 'The number on the delivery note.', ''],
+    doc2: ['file-text', 'The number on the delivery note.', ''],
+    qty: ['syringe', 'How much was given.', ''],
+    exp: ['calendar-days', 'Day, month, then year.', ''],
+    er_min: ['thermometer', 'AMBIENT on the Engel thermometer.', '°C'],
+    er_max: ['thermometer', 'AMBIENT on the Engel thermometer.', '°C'],
+    out_min: ['thermometer', 'FRIDGE on the Engel thermometer.', '°C'],
+    out_max: ['thermometer', 'FRIDGE on the Engel thermometer.', '°C'],
+    trays_on_hand: ['layers', 'Count the trays. Only on Thursdays.', 'trays']
+  };
+
+  // Pop-up number pad. Works for inputs (data-f) and the big boxes in the easy versions (data-k).
+  // One field at a time: Save keeps the number, Cancel puts the old one back.
   const Numpad = {
-    el: null, input: null, buf: '', fresh: true, isOpen: false,
+    el: null, input: null, key: '', before: undefined, buf: '', fresh: true, isOpen: false,
 
     init() {
       const el = document.createElement('div');
       el.className = 'np';
-      el.setAttribute('aria-hidden', 'true');
+      el.hidden = true;
       el.innerHTML = `
-        <div class="np-head">
-          <div class="np-info"><div class="np-label"></div><div class="np-val"></div></div>
-          <button type="button" class="np-done" data-k="done">Done</button>
-        </div>
-        <div class="np-keys">
-          ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-k="${n}">${n}</button>`).join('')}
-          <button type="button" class="np-special" data-k=""></button>
-          <button type="button" data-k="0">0</button>
-          <button type="button" class="np-back" data-k="back" aria-label="Backspace">
-            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M22 5H8.5L2 12l6.5 7H22zM9.4 17 4.7 12l4.7-5H20v10zm2.6-2.4 2.6-2.6 2.6 2.6 1.4-1.4-2.6-2.6 2.6-2.6-1.4-1.4-2.6 2.6L12 6.6l-1.4 1.4 2.6 2.6-2.6 2.6z"/></svg>
-          </button>
-        </div>
-        <div class="np-nav">
-          <button type="button" data-k="prev">&#8249; Prev</button>
-          <button type="button" data-k="clear">Clear</button>
-          <button type="button" data-k="next">Next &#8250;</button>
+        <div class="np-box" role="dialog" aria-modal="true" aria-labelledby="np-label" tabindex="-1">
+          <div class="np-head">
+            <div class="np-ico"></div>
+            <div class="np-info">
+              <div class="np-where"><b class="np-house"></b><span class="np-group"></span></div>
+              <div class="np-label" id="np-label"></div>
+            </div>
+          </div>
+          <div class="np-screen">
+            <div class="np-val" aria-live="polite"><b></b><span></span></div>
+            <button type="button" class="btn np-clear" data-n="clear">${DKIcon('eraser')}Clear</button>
+            <p class="np-help"></p>
+          </div>
+          <div class="np-keys">
+            ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-n="${n}">${n}</button>`).join('')}
+            <button type="button" class="np-special"></button>
+            <button type="button" data-n="0">0</button>
+            <button type="button" data-n="back" aria-label="Delete last number">${DKIcon('delete')}</button>
+          </div>
+          <div class="np-nav">
+            <button type="button" class="btn" data-n="cancel">${DKIcon('x')}Cancel</button>
+            <button type="button" class="btn primary" data-n="save">${DKIcon('check')}Save</button>
+          </div>
         </div>`;
       document.body.appendChild(el);
       this.el = el;
-      this.label = el.querySelector('.np-label');
-      this.val = el.querySelector('.np-val');
+      this.box = el.firstElementChild;
       this.special = el.querySelector('.np-special');
-      // keep focus on the field while tapping keys
+      // a tap on a key must not move the focus, or Enter would press that key again
       el.addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
+      // taps outside the box do nothing, so a number can't be lost by accident
       el.addEventListener('click', e => {
-        const b = e.target.closest('button');
-        if (b && b.dataset.k !== '') this.press(b.dataset.k);
+        const b = e.target.closest('[data-n]');
+        if (b) this.press(b.dataset.n);
       });
-      document.addEventListener('pointerdown', e => {
-        if (!this.isOpen) return;
-        if (e.target.closest('.np') || e.target === this.input) return;
-        if (e.target.closest('input[data-kind]') && NUMPAD_KINDS.includes(e.target.closest('input[data-kind]').dataset.kind)) return;
-        this.close();
-      });
-      document.addEventListener('keydown', e => this.key(e));
-      window.addEventListener('resize', () => this.isOpen && this.setPad());
+      document.addEventListener('keydown', e => this.onKey(e));
     },
 
     open(input) {
-      if (this.input === input && this.isOpen) return;
-      if (this.input && this.input !== input) { this.leave(); this.input.classList.remove('np-active'); }
+      if (this.isOpen) return;
+      const kind = input.dataset.kind, $ = s => this.el.querySelector(s);
       this.input = input;
-      input.classList.add('np-active');
-      const kind = input.dataset.kind;
-      this.buf = toRaw(kind, state[input.dataset.f]);
+      this.key = input.dataset.f || input.dataset.k;
+      this.before = state[this.key];
+      this.buf = toRaw(kind, this.before);
       this.fresh = true;
-      const sp = { dec: ['.', '.'], time: ['now', 'Now'], int: ['00', '00'], meter: ['00', '00'], dmy: ['', ''] }[kind];
-      this.special.dataset.k = sp[0];
-      this.special.textContent = sp[1];
-      this.special.classList.toggle('empty', !sp[0]);
-      this.label.textContent = input.dataset.label || '';
-      this.el.classList.add('open');
-      this.el.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('np-open');
+
+      // labels look like "DKR-A1 · Normal · Trays": house, group, field
+      const parts = (input.dataset.label || '').split(' · ');
+      const house = /^DKR-/.test(parts[0]) ? parts.shift() : '';
+      const label = parts.pop() || '';
+      const cat = /^[nu]_/.test(this.key) ? this.key[0] : '';
+      const group = cat === 'n' ? 'Normal eggs' : cat === 'u' ? 'Undergrade eggs' : parts.join(' · ');
+      const field = this.key.replace(/_A\d$/, '').replace(/^[nu]_/, '');
+      this.info = FIELD_INFO[field] || ['calculator', '', ''];
+      $('.np-house').textContent = house;
+      $('.np-house').hidden = !house;
+      $('.np-group').textContent = group;
+      $('.np-where').hidden = !house && !group;
+      $('.np-label').textContent = label;
+      $('.np-ico').innerHTML = DKIcon(this.info[0]);
+      this.el.classList.toggle('under', cat === 'u');
+
+      const sp = { dec: ['.', '.'], time: ['now', 'Now'] }[kind];
+      this.special.classList.toggle('empty', !sp);
+      this.special.dataset.n = sp ? sp[0] : '';
+      this.special.textContent = sp ? sp[1] : '';
+
+      input.classList.add('np-active');
       this.isOpen = true;
+      this.el.hidden = false;
+      document.body.classList.add('modal-open');
       this.show();
-      this.setPad();
-      if (document.activeElement !== input) input.focus({ preventScroll: true });
-      setTimeout(() => this.reveal(input), 60);
-    },
-
-    // scroll so the field sits in the clear space between sticky headers and the numpad
-    reveal(input) {
-      input.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      const big = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
-      let top = 0;
-      document.querySelectorAll('.appbar, .jumpbar, .stepbar').forEach(el => {
-        const cs = getComputedStyle(el);
-        if (cs.position === 'sticky' || cs.position === 'fixed') top = Math.max(top, el.getBoundingClientRect().bottom);
-      });
-      const bottom = big ? window.innerHeight : window.innerHeight - this.el.offsetHeight;
-      const r = input.getBoundingClientRect();
-      if (big) {
-        // floating pad: move it to the left if it would cover the field
-        this.el.classList.toggle('left', r.right > window.innerWidth - 360 && r.bottom > window.innerHeight - this.el.offsetHeight - 40);
-      }
-      if (r.top < top + 8 || r.bottom > bottom - 8) {
-        const mid = (top + bottom) / 2;
-        window.scrollBy({ top: r.top + r.height / 2 - mid, behavior: 'smooth' });
-      }
-    },
-
-    setPad() {
-      const big = window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
-      document.body.style.setProperty('--np-h', big ? '0px' : this.el.offsetHeight + 'px');
+      this.box.focus({ preventScroll: true });
     },
 
     press(k) {
-      if (!this.input) return;
+      if (!this.isOpen || !k) return;
+      if (k === 'save') return this.close();
+      if (k === 'cancel') return this.cancel();
       const kind = this.input.dataset.kind;
-      if (k === 'done') return this.close();
-      if (k === 'next' || k === 'prev') return this.move(k === 'next' ? 1 : -1);
       if (k === 'clear') this.buf = '';
       else if (k === 'back') this.buf = this.buf.slice(0, -1);
       else if (k === 'now') { const d = new Date(); this.buf = pad(d.getHours()) + pad(d.getMinutes()); }
@@ -336,48 +352,57 @@
           if (kind !== 'dec' || b.includes('.')) return;
           if (b === '') b = '0';
         } else if (kind === 'dec' && b.includes('.') && b.split('.')[1].length >= 2) return;
-        if ((b + k).replace('.', '').length > MAXLEN[kind]) {
-          if (k === '00' && (b + '0').replace('.', '').length <= MAXLEN[kind]) k = '0'; else return;
-        }
+        if ((b + k).replace('.', '').length > MAXLEN[kind]) return;
         b += k;
         if (kind === 'int' || (kind === 'dec' && !b.startsWith('0.'))) b = b.replace(/^0+(?=\d)/, '');
         this.buf = b;
       }
       this.fresh = false;
-      set(this.input.dataset.f, fromRaw(kind, this.buf));
+      set(this.key, fromRaw(kind, this.buf));
       this.show();
     },
 
-    key(e) {
-      if (!this.isOpen || !this.input) return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const kind = this.input.dataset.kind;
+    onKey(e) {
+      if (!this.isOpen || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Tab') {
+        // keep the keyboard inside the pop-up
+        const list = [...this.box.querySelectorAll('button:not(.empty)')];
+        const i = list.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+        e.preventDefault();
+        list[(i + list.length) % list.length].focus();
+        return;
+      }
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement.closest('.np button')) return;
       let k = null;
       if (/^[0-9]$/.test(e.key)) k = e.key;
-      else if ((e.key === '.' || e.key === ',') && kind === 'dec') k = '.';
+      else if (e.key === '.' || e.key === ',') k = '.';
       else if (e.key === 'Backspace') k = 'back';
       else if (e.key === 'Delete') k = 'clear';
-      else if (e.key === 'Enter') k = 'next';
-      else if (e.key === 'Tab') k = e.shiftKey ? 'prev' : 'next';
-      else if (e.key === 'Escape') k = 'done';
-      else if (e.key.toLowerCase() === 'n' && kind === 'time') k = 'now';
+      else if (e.key === 'Enter') k = 'save';
+      else if (e.key === 'Escape') k = 'cancel';
       if (k) { e.preventDefault(); this.press(k); }
     },
 
     show() {
-      const kind = this.input.dataset.kind;
-      let v = fromRaw(kind, this.buf);
-      if (kind === 'dmy') v = dmyTemplate(this.buf);
-      if (kind === 'time') v = this.buf ? v : '--H--';
-      this.val.textContent = v === '' ? ' ' : v;
-      this.val.classList.toggle('fresh', this.fresh && !!this.buf);
+      const kind = this.input.dataset.kind, has = this.buf !== '';
+      const [val, unit] = this.el.querySelector('.np-val').children;
+      val.textContent = kind === 'dmy' ? dmyTemplate(this.buf)
+        : kind === 'time' ? (has ? fromRaw(kind, this.buf) : '--H--')
+        : (has ? this.buf : 'Type the number');
+      unit.textContent = has ? this.info[2] : '';
+      val.parentElement.classList.toggle('none', !has);
+      val.parentElement.classList.toggle('fresh', this.fresh && has);
+      // a half-typed temperature is not a mistake yet
+      const warn = kind === 'dec' && this.buf.length < 2 ? '' : warnings()[this.key];
+      const help = this.el.querySelector('.np-help');
+      help.textContent = warn || this.info[1];
+      help.classList.toggle('bad', !!warn);
     },
 
+    // tidy a half-typed time or decimal
     leave() {
-      // tidy the value when moving off a field
-      if (!this.input) return;
-      const kind = this.input.dataset.kind, key = this.input.dataset.f;
-      let v = state[key];
+      const kind = this.input.dataset.kind;
+      let v = state[this.key];
       if (!v) return;
       if (kind === 'time') {
         const d = String(v).replace(/\D/g, '');
@@ -385,31 +410,26 @@
         v = n.slice(0, 2) + 'H' + n.slice(2);
       }
       if (kind === 'dec' && String(v).endsWith('.')) v = String(v).slice(0, -1);
-      if (v !== state[key]) set(key, v);
+      if (v !== state[this.key]) set(this.key, v);
     },
 
-    visible() {
-      return [...document.querySelectorAll('input[data-kind]')]
-        .filter(el => NUMPAD_KINDS.includes(el.dataset.kind) && el.offsetParent !== null);
-    },
-
-    move(dir) {
-      const list = this.visible();
-      const i = list.indexOf(this.input);
-      const next = list[i + dir];
-      if (next) this.open(next);
-      else if (dir > 0 && typeof DK.onNumpadEnd === 'function') { this.close(); DK.onNumpadEnd(); }
-      else this.close();
+    cancel() {
+      if (state[this.key] !== this.before) set(this.key, this.before);
+      this.hide();
     },
 
     close() {
       if (!this.isOpen) return;
       this.leave();
+      this.hide();
+    },
+
+    hide() {
       this.isOpen = false;
-      this.el.classList.remove('open');
-      this.el.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('np-open');
-      if (this.input) { this.input.classList.remove('np-active'); this.input.blur(); }
+      this.el.hidden = true;
+      document.body.classList.remove('modal-open');
+      this.input.classList.remove('np-active');
+      this.input.focus({ preventScroll: true });
       this.input = null;
     }
   };
@@ -447,10 +467,10 @@
           <div class="sig-head"><b class="sig-title"></b><span>Sign with your finger, pen or mouse</span></div>
           <canvas></canvas>
           <div class="sig-actions">
-            <button type="button" class="btn" data-a="clear">Clear</button>
+            <button type="button" class="btn" data-a="clear">${DKIcon('eraser')}Clear</button>
             <span class="grow"></span>
             <button type="button" class="btn" data-a="cancel">Cancel</button>
-            <button type="button" class="btn primary" data-a="save">Save signature</button>
+            <button type="button" class="btn primary" data-a="save">${DKIcon('check')}Save signature</button>
           </div>
         </div>`;
       document.body.appendChild(m);
@@ -517,7 +537,7 @@
   /* ---------- toast, saved label ---------- */
   let toastEl, toastTimer;
   function toast(msg) {
-    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl); }
+    if (!toastEl) { toastEl = document.createElement('div'); toastEl.className = 'toast'; toastEl.setAttribute('role', 'status'); document.body.appendChild(toastEl); }
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
@@ -620,26 +640,27 @@
     const host = document.getElementById('appbar');
     if (!host) return;
     const v = (id, href, label) => `<a href="${href}" class="${id === current ? 'on' : ''}">${label}</a>`;
-    const LINKS = [['guided', 'form.html', 'Daily form'], ['easy', 'easy.html', 'Easy'], ['check', 'checklist.html', 'Checklist'], ['exact', 'exact.html', 'Paper form'], ['sections', 'sections.html', 'Sections'], ['wizard', 'wizard.html', 'Step by step']];
+    const LINKS = [['guided', 'form.html', 'Daily form', 'list-checks'], ['easy', 'easy.html', 'Easy', 'smile'], ['check', 'checklist.html', 'Checklist', 'clipboard-list'], ['exact', 'exact.html', 'Paper form', 'file-spreadsheet'], ['sections', 'sections.html', 'Sections', 'rows-3'], ['wizard', 'wizard.html', 'Step by step', 'footprints']];
     const simple = current === 'easy' || current === 'check' || current === 'guided';
     host.className = 'appbar' + (simple ? ' simple' : '');
     host.innerHTML = `
       <div class="appbar-in">
+        ${current === 'home' ? '' : `<a class="btn all-forms" href="index.html">${DKIcon('layout-grid')}All forms</a>`}
         <a class="brand" href="index.html">
-          <img src="assets/weldhagen-logo.png" alt="Weldhagen Boerdery" width="71" height="46">
+          <img src="assets/weldhagen-logo-on-dark.png" alt="Weldhagen Boerdery" width="78" height="46">
           <span>Doornkraal Site A<small>Daily Production Form</small></span>
         </a>
         ${simple ? '<div class="lang-slot"></div>' : `<nav class="views" aria-label="Form version">${LINKS.map(x => v(...x)).join('')}</nav>`}
         <span class="saved"></span>
         <details class="menu">
-          <summary aria-label="More actions"><span></span><span></span><span></span></summary>
+          <summary aria-label="More actions">${DKIcon('ellipsis-vertical')}</summary>
           <div class="menu-pop">
-            ${simple ? `<div class="menu-links">${LINKS.filter(x => x[0] !== current).map(x => `<a href="${x[1]}">${x[2]}</a>`).join('')}</div>` : ''}
-            <button type="button" data-act="print">Print / save as PDF</button>
-            <button type="button" data-act="export">Download data (JSON)</button>
-            <button type="button" data-act="copy">Copy data</button>
-            <button type="button" data-act="example">Load the example sheet</button>
-            <button type="button" data-act="clear" class="danger">New blank form</button>
+            ${simple ? `<div class="menu-links">${LINKS.filter(x => x[0] !== current).map(x => `<a href="${x[1]}">${DKIcon(x[3])}${x[2]}</a>`).join('')}</div>` : ''}
+            <button type="button" data-act="print">${DKIcon('printer')}Print / save as PDF</button>
+            <button type="button" data-act="export">${DKIcon('download')}Download data (JSON)</button>
+            <button type="button" data-act="copy">${DKIcon('copy')}Copy data</button>
+            <button type="button" data-act="example">${DKIcon('file-text')}Load the example sheet</button>
+            <button type="button" data-act="clear" class="danger">${DKIcon('file-plus')}New blank form</button>
           </div>
         </details>
       </div>`;
