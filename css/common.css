@@ -298,12 +298,9 @@ body[data-weekday]:not([data-weekday=""]):not([data-weekday="Thursday"]) .thu-on
 
 
 /* ---------- Suikerboschfontein look, taken from weldhagen.co.za/suikerboschfontein ----------
-   speckled "shell" paper behind everything, hen-photo banner with a see-through orange title box,
-   black footer naming the Weldhagen Boerdery group */
+   hen-photo banner with a see-through orange title box, the speckled "shell" band with the logo on it
+   (like their page), black footer naming the Weldhagen Boerdery group */
 :root { --page: #edeae3; }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: url(../assets/shell-background.webp) center / cover no-repeat, var(--page); }
-.jumpbar, .stepbar, .ez-prog { background: rgba(237, 234, 227, .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .brand img { height: 28px; }
 @media (max-width: 680px) { .brand img { height: 24px; } }
 
@@ -322,4 +319,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 .sbf-foot b { color: #fff; }
 .sbf-copy { background: #1d242d; color: #aab1bc; text-align: center; font-size: 14px; padding: 12px 16px; }
 
-@media print { body::before, .sbf-hero, .sbf-foot, .sbf-copy { display: none !important; } }
+.sbf-band { display: flex; align-items: center; justify-content: center; padding: clamp(26px, 4vw, 48px) 16px;
+  background: url(../assets/shell-background.webp) center / cover no-repeat, var(--page);
+  border-bottom: 1px solid rgba(29,36,45,.08); }
+.sbf-band img { width: clamp(220px, 30vw, 327px); height: auto; display: block; }
+
+@media print { .sbf-hero, .sbf-band, .sbf-foot, .sbf-copy { display: none !important; } }
