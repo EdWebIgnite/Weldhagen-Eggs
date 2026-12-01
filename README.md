@@ -28,6 +28,7 @@ tapping to mark several in a row, **Esc** to stop. It never shows on a hosted si
 | --- | --- |
 | Colours, fonts, header, number pad, orange glass buttons | `css/common.css` (buttons at the very bottom) |
 | Daily form, Easy and Checklist screens | `css/easy.css` |
+| Phone and tablet sizes (all pages) | `css/responsive.css` |
 | Paper form layout | `css/exact.css` |
 | Sections and Step by step layouts | `css/app.css` |
 | Questions and wording (easy versions) | `js/easy-core.js` |

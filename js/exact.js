@@ -137,17 +137,25 @@
   const ZKEY = 'dkrA_zoom';
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
   let zoom = parseFloat(store.get(ZKEY)) || 0;
-  const fitZoom = () => Math.min(1, (wrap.clientWidth - 8) / sheet.offsetWidth * (parseFloat(sheet.style.zoom) || 1));
+  const SHEET_W = 1300, MIN_TAP = .8; // sheet width in exact.css; below 80% the cells are too small for a finger
+  let fitted = false;
+  const fitZoom = () => Math.min(1, (wrap.clientWidth - 20) / SHEET_W);
   function applyZoom(z, keep) {
-    if (!z) z = window.innerWidth >= 700 ? fitZoom() : 1;
-    z = Math.max(.4, Math.min(1.6, z));
+    if (!z) z = window.innerWidth >= 700 ? Math.max(MIN_TAP, fitZoom()) : 1;
+    z = Math.max(.2, Math.min(1.6, z));
     sheet.style.zoom = z;
     zl.textContent = Math.round(z * 100) + '%';
     if (keep) store.set(ZKEY, z);
   }
   document.getElementById('zoomout').onclick = () => applyZoom((parseFloat(sheet.style.zoom) || 1) - .1, true);
   document.getElementById('zoomin').onclick = () => applyZoom((parseFloat(sheet.style.zoom) || 1) + .1, true);
-  document.getElementById('zoomfit').onclick = () => { store.del(ZKEY); sheet.style.zoom = 1; applyZoom(fitZoom(), false); };
+  document.getElementById('zoomfit').onclick = () => { store.del(ZKEY); fitted = true; applyZoom(fitZoom(), false); };
+  let lastW = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    if (!store.get(ZKEY)) applyZoom(fitted ? fitZoom() : 0, false);
+  });
   document.getElementById('printbtn').onclick = () => { DK.Numpad.close(); window.print(); };
 
   DK.init('exact');

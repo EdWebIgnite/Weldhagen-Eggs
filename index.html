@@ -8,7 +8,7 @@
   <title>Suikerboschfontein · Doornkraal Site A · Daily Production Form</title>
   <link rel="stylesheet" href="css/common.css">
   <style>
-    .pick { max-width: 1120px; margin: 0 auto; padding: 28px 20px 20px; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 18px; }
+    .pick { max-width: 1120px; margin: 0 auto; padding: 28px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 18px; }
     .pick a { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); background: #fff; padding: 26px; border-radius: 20px; border: 1px solid rgba(29,36,45,.07); box-shadow: var(--shadow); transition: transform .2s var(--ease), box-shadow .2s; animation: rise .4s var(--ease) backwards; }
     .pick a:nth-child(2) { animation-delay: .04s; } .pick a:nth-child(3) { animation-delay: .08s; } .pick a:nth-child(4) { animation-delay: .12s; } .pick a:nth-child(5) { animation-delay: .16s; } .pick a:nth-child(6) { animation-delay: .2s; }
     .pick a:active { transform: scale(.985); }
@@ -18,34 +18,20 @@
     .pick span { color: var(--muted); font-size: 17px; line-height: 1.45; flex: 1; margin-bottom: 10px; }
     .pick i { font-style: normal; font-size: 14px; font-weight: 700; color: var(--orange-ink); }
     .pick em { font-style: normal; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-transform: uppercase; padding: 11px 20px; letter-spacing: .3px; }
-    .pick a { grid-column: span 2; }
-    .pick a:nth-child(2), .pick a:nth-child(3) { grid-column: span 3; }
-    .pick a.feature { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0,1fr) auto; grid-template-areas: "ico i go" "ico b go" "ico s go"; gap: 4px 26px; align-items: center; padding: 34px; background: var(--panel); color: #fff; border-color: transparent; box-shadow: var(--shadow-up); }
-    .feature .pick-ico { grid-area: ico; width: 88px; height: 88px; border-radius: 24px; font-size: 36px; margin: 0; background: rgba(255,255,255,.1); }
-    .pick .feature i { grid-area: i; color: #ffc78a; font-size: 16px; }
-    .pick .feature b { grid-area: b; font-size: 36px; }
-    .pick .feature span { grid-area: s; color: #d5d9e0; font-size: 18px; margin: 4px 0 0; max-width: 56ch; }
-    .pick .feature em { grid-area: go; align-self: center; }
+    .pick a.feature { background: var(--panel); color: #fff; border-color: transparent; }
+    .feature .pick-ico { background: rgba(255,255,255,.1); }
+    .pick .feature i { color: #ffc78a; }
+    .pick .feature span { color: #d5d9e0; }
     @media (max-width: 699px) {
       .pick { padding: 16px 12px; gap: 14px; }
-      .pick a, .pick a:nth-child(n) { grid-column: 1 / -1; padding: 20px; }
-      .pick a.feature { grid-template-columns: auto minmax(0,1fr); grid-template-areas: "ico i" "ico b" "s s" "go go"; gap: 4px 16px; padding: 22px; }
-      .feature .pick-ico { width: 64px; height: 64px; border-radius: 18px; font-size: 27px; }
-      .pick .feature b { font-size: 29px; }
-      .pick .feature span { margin: 12px 0; }
-      .pick .feature em { justify-self: start; }
+      .pick a { padding: 20px; }
     }
     .foot { max-width: 1120px; margin: 0 auto; padding: 8px 20px 40px; color: var(--muted); font-size: 16px; }
   </style>
+  <link rel="stylesheet" href="css/responsive.css" media="screen">
 </head>
 <body>
   <header id="appbar"></header>
-  <section class="sbf-hero" aria-label="Suikerboschfontein Poultry Farm">
-    <div>
-      <h1>SUIKERBOSCHFONTEIN</h1>
-      <p>Doornkraal Site A · Daily production form</p>
-    </div>
-  </section>
   <section class="sbf-band">
     <img src="assets/suikerboschfontein-logo.png" alt="Suikerboschfontein Poultry Farm" width="327" height="153">
   </section>

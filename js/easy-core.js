@@ -383,7 +383,7 @@
     document.querySelectorAll('[data-unit]').forEach(b => b.classList.toggle('sel', s[b.dataset.unit] === b.dataset.val));
     document.querySelectorAll('[data-toggle]').forEach(b => b.classList.toggle('sel', has(b.dataset.toggle)));
     document.querySelectorAll('[data-warn]').forEach(p => { const m = warnText(p.dataset.warn.split(' ')); p.textContent = m; p.hidden = !m; });
-    document.querySelectorAll('[data-ez-review]').forEach(r => { r.innerHTML = reviewHTML(); });
+    document.querySelectorAll('[data-ez-review]').forEach(r => { r.innerHTML = reviewHTML(); DK.labelCells(r); });
     if (EZ.onRefresh) EZ.onRefresh();
   }
 

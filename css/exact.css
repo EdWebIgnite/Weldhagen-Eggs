@@ -82,8 +82,8 @@ body.exact { background: var(--bg); }
 .pm .sig.inline { flex: 1; min-height: 0; }
 .pm span { text-align: center; padding-bottom: 6px; }
 
-/* phones: keep the house column visible while scrolling sideways */
-@media (max-width: 699px) {
+/* phones and tablets: keep the house column visible while scrolling sideways */
+@media screen and (max-width: 1340px) {
   .t .hn { position: sticky; left: 0; z-index: 2; box-shadow: 1px 0 0 #000; }
 }
 

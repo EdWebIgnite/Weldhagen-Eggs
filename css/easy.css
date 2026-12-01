@@ -107,7 +107,7 @@ body.ez { font-size: 19px; background: var(--bg); }
 .done-total output { font-size: 64px; font-weight: 700; color: var(--orange); }
 
 /* ---------- Easy (one question at a time) ---------- */
-.ez-prog { position: sticky; top: var(--ab, 0); z-index: 30; display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: var(--bg); max-width: 900px; margin: 0 auto; }
+.ez-prog { position: sticky; top: var(--stick); z-index: 30; display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: var(--bg); max-width: 900px; margin: 0 auto; }
 .ez-track { flex: 1; height: 10px; background: #dde0e5; border-radius: 99px; overflow: hidden; }
 #ezbar { height: 100%; width: 0; border-radius: inherit; background: var(--orange); transition: width .25s var(--ease); }
 #ezstep { font-weight: 700; font-size: 16px; white-space: nowrap; color: var(--muted); }
@@ -162,7 +162,7 @@ body.ck-in-task .ck-wrap { max-width: 940px; }
 
 /* ---------- smaller screens ---------- */
 /* tablet: question on the left, answer on the right, so a step reads like a tidy list */
-@media (min-width: 700px) {
+@media (min-width: 760px) {
   .ck-qs .q-num, .ck-qs .q-time, .ck-qs .q-gate { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; align-items: center; }
   .ck-qs .q-num .q-head, .ck-qs .q-time .q-head, .ck-qs .q-gate .q-head { margin: 0; }
 }
@@ -222,14 +222,9 @@ body.ck-in-task .ck-wrap { max-width: 940px; }
 .gd-next { min-width: 0; line-height: 1.2; }
 .gd-next small { display: block; font-size: 15px; color: var(--muted); }
 .gd-next b { display: block; font-size: 20px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* home: one wide tile, the four houses in a row, then two wide tiles */
+/* home: 7 equal tiles in step order */
 .gd-tiles { grid-template-columns: repeat(4, minmax(0,1fr)); }
-.gd-tiles .tile.wide { grid-column: span 2; display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-areas: "i b" "i t" "m m"; column-gap: 18px; row-gap: 2px; align-content: center; min-height: 0; }
-.gd-tiles .tile.wide:first-child { grid-column: 1 / -1; }
-.wide .ico { grid-area: i; align-self: center; margin: 0; }
-.wide b { grid-area: b; align-self: end; padding-right: 48px; }
-.wide .tp { grid-area: t; align-self: start; }
-.gd-tiles .wide .gd-meter { grid-area: m; margin-top: 18px; }
+
 .gd-meter { align-self: stretch; height: 8px; border-radius: 99px; background: #e8eaee; overflow: hidden; }
 .gd-meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--orange); transition: width .25s; }
 .tile.done .gd-meter i { background: var(--ok); }
@@ -241,7 +236,7 @@ body.ck-in-task .ck-wrap { max-width: 940px; }
 .tile .gd-num { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
 .tile.done .gd-num { background: var(--ok); color: #fff; }
 .tile.some .gd-num { background: var(--orange-soft); color: var(--orange-ink); }
-.gd-top, .ck-bar { position: sticky; top: calc(var(--ab, 0px) + 10px); z-index: 20; display: flex; flex-wrap: nowrap; align-items: center; gap: 18px; margin-bottom: 14px; padding: 14px 20px 14px 14px; border-radius: 18px; background: var(--panel); color: #fff; box-shadow: var(--shadow-up); }
+.gd-top, .ck-bar { position: sticky; top: calc(var(--stick) + 10px); z-index: 20; display: flex; flex-wrap: nowrap; align-items: center; gap: 18px; margin-bottom: 14px; padding: 14px 20px 14px 14px; border-radius: 18px; background: var(--panel); color: #fff; box-shadow: var(--shadow-up); }
 .gd-top .tp.big, .ck-bar .tp.big { color: #d5d9e0; white-space: nowrap; }
 .gd-top .tp.big.done, .ck-bar .tp.big.done { color: #8fdb9f; }
 .ck-bar .ico { display: none; }
@@ -268,10 +263,6 @@ body.ez-guided .ck-wrap { padding-bottom: 130px; }
   .gd-tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .gd-tiles .tile { padding: 16px; }
   .gd-tiles .tile b { font-size: 19px; }
-  .gd-tiles .tile.wide:not(:first-child) { grid-column: span 1; display: flex; min-height: 140px; }
-  .gd-tiles .tile.wide:not(:first-child) b { align-self: flex-start; padding: 0; }
-  .gd-tiles .tile.wide:not(:first-child) .ico { align-self: flex-start; }
-  .gd-tiles .tile.wide:not(:first-child) .gd-meter { align-self: stretch; margin-top: auto; }
   .gd-ring { width: 88px; height: 88px; }
   .gd-ring b { font-size: 23px; }
   .gd-next b { font-size: 18px; }

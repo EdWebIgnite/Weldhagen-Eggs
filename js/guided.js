@@ -44,7 +44,7 @@
       </div>
       <p class="gd-hint"></p>
       <div class="tiles gd-tiles">${STEPS.map((s, i) => `
-        <button type="button" class="tile ${s.house ? 'house' : 'wide'}" data-step-go="${s.id}" style="animation-delay:${i * 35}ms">
+        <button type="button" class="tile${s.house ? ' house' : ''}" data-step-go="${s.id}" style="animation-delay:${i * 35}ms">
           <span class="gd-num">${i + 1}</span>
           ${icon(s.icon)}<b>${esc(s.title)}</b><span class="tp" data-tp="${s.id}"></span>
           <span class="gd-meter" aria-hidden="true"><i data-meter="${s.id}"></i></span>

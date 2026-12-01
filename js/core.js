@@ -203,8 +203,17 @@
       el.addEventListener('click', open);
       el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
+    labelCells(root);
     renderSigs();
     render();
+  }
+
+  // copy each column heading onto its cells; responsive.css shows it when a table becomes blocks
+  function labelCells(root) {
+    root.querySelectorAll('.sumtable, .rev').forEach(tb => {
+      const heads = [...tb.tHead.rows[0].cells].map(c => c.textContent);
+      tb.querySelectorAll('td').forEach(td => { td.dataset.l = heads[td.cellIndex]; });
+    });
   }
 
   function resyncAll() {
@@ -478,7 +487,7 @@
       this.cv = m.querySelector('canvas');
       this.ctx = this.cv.getContext('2d');
       let drawing = false, last = null;
-      const pos = e => { const r = this.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      const pos = e => { const r = this.cv.getBoundingClientRect(); return [(e.clientX - r.left) * this.w / r.width, (e.clientY - r.top) * this.h / r.height]; };
       this.cv.addEventListener('pointerdown', e => {
         drawing = true; last = pos(e); this.dirty = true;
         this.cv.setPointerCapture(e.pointerId);
@@ -514,6 +523,7 @@
       this.m.hidden = false;
       document.body.classList.add('modal-open');
       const r = this.cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+      this.w = r.width; this.h = r.height;
       this.cv.width = r.width * dpr; this.cv.height = r.height * dpr;
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       this.ctx.lineWidth = 2.6; this.ctx.lineCap = 'round'; this.ctx.lineJoin = 'round';
@@ -521,7 +531,10 @@
       this.clear();
       if (has(key)) {
         const img = new Image();
-        img.onload = () => this.ctx.drawImage(img, 0, 0, r.width, r.height);
+        img.onload = () => {
+          const s = Math.min(r.width / img.width, r.height / img.height);
+          this.ctx.drawImage(img, 0, 0, img.width * s, img.height * s);
+        };
         img.src = state[key];
       }
     },
@@ -655,7 +668,7 @@
         <details class="menu">
           <summary aria-label="More actions">${DKIcon('ellipsis-vertical')}</summary>
           <div class="menu-pop">
-            ${simple ? `<div class="menu-links">${LINKS.filter(x => x[0] !== current).map(x => `<a href="${x[1]}">${DKIcon(x[3])}${x[2]}</a>`).join('')}</div>` : ''}
+            ${current !== 'home' ? `<div class="menu-links${simple ? '' : ' small-only'}">${LINKS.filter(x => x[0] !== current).map(x => `<a href="${x[1]}">${DKIcon(x[3])}${x[2]}</a>`).join('')}</div>` : ''}
             <button type="button" data-act="print">${DKIcon('printer')}Print / save as PDF</button>
             <button type="button" data-act="export">${DKIcon('download')}Download data (JSON)</button>
             <button type="button" data-act="copy">${DKIcon('copy')}Copy data</button>
@@ -831,7 +844,7 @@
   const DK = window.DK = {
     HOUSES, FORM_DAYS, CONTROLS, UNITS, L, tpl, F, LF, CF,
     get state() { return state; }, has, num,
-    set, bind, render, toast, appbar, ask, copyTreat, compute,
+    set, bind, render, toast, appbar, ask, labelCells, copyTreat, compute,
     onRender: fn => hooks.push(fn),
     Numpad, Sig, calc: {},
     init(current) {

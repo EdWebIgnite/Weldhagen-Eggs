@@ -1,7 +1,7 @@
 /* Versions 2 and 3: Sections and Step by step */
 
 /* ---------- Sections ---------- */
-.jumpbar { position: sticky; top: var(--ab, 60px); z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+.jumpbar { position: sticky; top: var(--stick); z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
 .prog { height: 4px; background: #dde0e5; }
 #progbar { height: 100%; width: 0; background: var(--yolk); transition: width .3s; }
 #jump { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; max-width: 1100px; margin: 0 auto; scrollbar-width: none; }
@@ -16,7 +16,7 @@
 #jump a.some:not(.on) .n { background: var(--orange-soft); color: var(--orange-ink); }
 
 .sections .page { padding-bottom: 120px; display: flex; flex-direction: column; gap: 20px; }
-.sec { scroll-margin-top: calc(var(--ab, 60px) + 90px); }
+.sec { scroll-margin-top: calc(var(--stick) + 90px); }
 .sec h2 { display: flex; align-items: center; gap: 14px; font-size: 25px; line-height: 1.15; margin: 0 0 20px; }
 .sec h2 .n { width: 40px; height: 40px; font-size: 18px; background: var(--orange-soft); color: var(--orange-ink); }
 .sec-count { margin-left: auto; padding: 5px 12px; border-radius: 99px; background: var(--bg); font-style: normal; font-size: 15px; color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -30,7 +30,7 @@
 @media (max-width: 680px) { .jumpbar { top: 0; } .sec { scroll-margin-top: 70px; } }
 
 /* ---------- Step by step ---------- */
-.stepbar { position: sticky; top: var(--ab, 60px); z-index: 30; background: var(--panel); color: #fff; box-shadow: var(--shadow-up); }
+.stepbar { position: sticky; top: var(--stick); z-index: 30; background: var(--panel); color: #fff; box-shadow: var(--shadow-up); }
 .stepbar-in { max-width: 900px; margin: 0 auto; padding: 16px 20px 0; }
 .stephead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .stephead h1 { font-size: 28px; line-height: 1.15; margin: 0; }
