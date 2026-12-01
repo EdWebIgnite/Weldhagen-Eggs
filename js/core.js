@@ -647,7 +647,7 @@
       <div class="appbar-in">
         ${current === 'home' ? '' : `<a class="btn all-forms" href="index.html">${DKIcon('layout-grid')}All forms</a>`}
         <a class="brand" href="index.html">
-          <img src="assets/weldhagen-logo-on-dark.png" alt="Weldhagen Boerdery" width="78" height="46">
+          <img src="assets/suikerboschfontein-lockup-on-dark.png" alt="Suikerboschfontein Poultry Farm" width="167" height="28">
           <span>Doornkraal Site A<small>Daily Production Form</small></span>
         </a>
         ${simple ? '<div class="lang-slot"></div>' : `<nav class="views" aria-label="Form version">${LINKS.map(x => v(...x)).join('')}</nav>`}

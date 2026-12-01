@@ -295,3 +295,31 @@ body[data-weekday]:not([data-weekday=""]):not([data-weekday="Thursday"]) .thu-on
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
 }
+
+
+/* ---------- Suikerboschfontein look, taken from weldhagen.co.za/suikerboschfontein ----------
+   speckled "shell" paper behind everything, hen-photo banner with a see-through orange title box,
+   black footer naming the Weldhagen Boerdery group */
+:root { --page: #edeae3; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url(../assets/shell-background.webp) center / cover no-repeat, var(--page); }
+.jumpbar, .stepbar, .ez-prog { background: rgba(237, 234, 227, .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.brand img { height: 28px; }
+@media (max-width: 680px) { .brand img { height: 24px; } }
+
+.sbf-hero { position: relative; display: flex; align-items: center; justify-content: center; min-height: clamp(190px, 26vw, 300px); padding: 28px 16px;
+  background: url(../assets/suikerboschfontein-hero.webp) center 38% / cover no-repeat, #6b5a3d; text-align: center; overflow: hidden; }
+.sbf-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.22)); }
+.sbf-hero > div { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.sbf-hero h1 { margin: 0; padding: 3px 15px; background: rgba(255, 131, 0, .4); color: #fff; font-weight: 700; line-height: 1.05;
+  font-size: clamp(34px, 6.2vw, 80px); letter-spacing: .5px; text-shadow: 0 2px 10px rgba(0,0,0,.18); }
+.sbf-hero p { margin: 0; color: #fff; font-size: clamp(17px, 2vw, 22px); font-weight: 700; letter-spacing: .4px; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+
+.sbf-foot { background: #000; color: #fff; margin-top: 30px; }
+.sbf-foot-in { max-width: 1120px; margin: 0 auto; padding: 34px 20px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.sbf-foot img { height: 64px; width: auto; }
+.sbf-foot p { margin: 0; flex: 1; min-width: 240px; color: #d5d9e0; font-size: 16px; line-height: 1.5; }
+.sbf-foot b { color: #fff; }
+.sbf-copy { background: #1d242d; color: #aab1bc; text-align: center; font-size: 14px; padding: 12px 16px; }
+
+@media print { body::before, .sbf-hero, .sbf-foot, .sbf-copy { display: none !important; } }

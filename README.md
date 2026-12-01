@@ -66,4 +66,7 @@ From the completed example sheet:
 
 ## Branding
 
+Suikerboschfontein look (from weldhagen.co.za/suikerboschfontein): Suikerboschfontein logo in the header (`assets/suikerboschfontein-lockup-on-dark.png`), the speckled shell background (`assets/shell-background.webp`), the hen-photo banner with a see-through orange title on the landing page (`assets/suikerboschfontein-hero.webp`), a black footer naming the Weldhagen Boerdery group, and a hen favicon. Styles are at the very bottom of `css/common.css`.
+
+
 Colours, font and logos come from weldhagen.co.za: orange `#ff8300`, navy `#212934`, grey `#f2f3f5`, Roboto Condensed (self-hosted in `assets/fonts`, SIL Open Font License). Colours are set once at the top of `css/common.css`.
