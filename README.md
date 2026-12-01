@@ -2,15 +2,18 @@
 
 Plain HTML, CSS and JavaScript. No build step. Open `index.html` in a browser, or serve the folder with any static server.
 
-## Open and edit in VS Code
+## Open and edit in VS Code (with a live preview)
 
-1. Unzip the folder (or clone the repository) somewhere on your computer.
-2. In VS Code choose **File > Open Folder...** and pick the `weldhagen-daily-production-form` folder.
-3. VS Code will offer to install the recommended extension **Live Server** (by Ritwick Dey). Click **Install**.
-4. Click **Go Live** in the blue bar at the bottom right. The form opens in your browser at `http://127.0.0.1:5500`.
-5. Edit any `.css` or `.js` file and press **Ctrl+S**. The browser refreshes by itself.
-
-Without Live Server you can also just double-click `index.html`; you then have to press F5 after each change.
+1. Clone the repository and switch to the working branch:
+   `git clone https://github.com/edwebignite/weldhagen-eggs.git`, then `git checkout ccr-801b1ef2-1k6kjg`
+   (or unzip the project folder).
+2. In VS Code choose **File > Open Folder...** and open it. Accept the recommended extensions.
+3. **Preview inside VS Code:** right-click `index.html` and choose **Show Preview** (Live Preview by Microsoft).
+   Drag the preview tab to the right so code and page sit side by side. It refreshes every time a file is saved,
+   including when Claude in VS Code edits a file.
+4. **Preview in a browser, phone or tablet:** click **Go Live** (Live Server) in the bottom bar. It opens
+   `http://127.0.0.1:5500`. On a phone or tablet on the same Wi-Fi, open `http://<your PC's IP>:5500`
+   (find the IP with `ipconfig` on Windows). Windows may ask to allow access through the firewall.
 
 ### Where to find things
 

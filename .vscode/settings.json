@@ -1,8 +1,11 @@
 {
-  // Live Server opens the landing page and reloads the browser every time you save
+  // Live Preview (Microsoft): preview inside VS Code, refreshes as files change
+  "livePreview.autoRefreshPreview": "On Changes to Saved Files",
+  "livePreview.defaultPreviewPath": "/index.html",
+  // Live Server (Ritwick Dey): opens in your browser; host 0.0.0.0 lets a phone/tablet on the same Wi-Fi open it too
   "liveServer.settings.root": "/",
   "liveServer.settings.file": "index.html",
   "liveServer.settings.port": 5500,
-  "editor.formatOnSave": false,
-  "files.associations": { "*.css": "css" }
+  "liveServer.settings.host": "0.0.0.0",
+  "editor.formatOnSave": false
 }
